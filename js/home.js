@@ -427,10 +427,15 @@ import * as THREE from 'three';
             });
         }
 
+        let lastPointerX = 0, lastPointerY = 0;
         addEventListener('pointermove', event => {
-            pointer.x = (event.clientX / innerWidth - 0.5) * 0.34;
-            pointer.y = (event.clientY / innerHeight - 0.5) * 0.2;
+            lastPointerX = (event.clientX / innerWidth - 0.5) * 0.34;
+            lastPointerY = (event.clientY / innerHeight - 0.5) * 0.2;
         }, { passive: true });
+        setInterval(() => {
+            pointer.x += (lastPointerX - pointer.x) * 0.15;
+            pointer.y += (lastPointerY - pointer.y) * 0.15;
+        }, 16);
 
         addEventListener('resize', resizeWaterScene);
     }
