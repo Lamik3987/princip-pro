@@ -129,22 +129,22 @@ import * as THREE from 'three';
         renderer.setSize(innerWidth, innerHeight);
         renderer.outputColorSpace = THREE.SRGBColorSpace;
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.18;
+        renderer.toneMappingExposure = 1.35;
 
         scene = new THREE.Scene();
         scene.fog = new THREE.FogExp2(0x063348, 0.0042);
 
         camera = new THREE.PerspectiveCamera(52, innerWidth / innerHeight, 0.1, 1600);
-        camera.position.set(1.5, isMobile ? 7.2 : 7.8, 17);
+        camera.position.set(1.5, isMobile ? 8.8 : 9.6, 17);
 
         const sunDirection = new THREE.Vector3(0.34, 0.34, -0.88).normalize();
         const skyGeometry = new THREE.SphereGeometry(700, 32, 20);
         const skyMaterial = new THREE.ShaderMaterial({
             uniforms: {
                 uSunDirection: { value: sunDirection },
-                uTopColor: { value: new THREE.Color(0x083a52) },
-                uHorizonColor: { value: new THREE.Color(0x359bb2) },
-                uBottomColor: { value: new THREE.Color(0x05283a) }
+                uTopColor: { value: new THREE.Color(0x0a4a6a) },
+                uHorizonColor: { value: new THREE.Color(0x3ab8d8) },
+                uBottomColor: { value: new THREE.Color(0x05364d) }
             },
             vertexShader: `
                 varying vec3 vWorldDirection;
@@ -187,9 +187,9 @@ import * as THREE from 'three';
                 uScrollEnergy: { value: 0 },
                 uImpulseCenter: { value: 0 },
                 uSunDirection: { value: sunDirection },
-                uDeepColor: { value: new THREE.Color(0x06344c) },
-                uSurfaceColor: { value: new THREE.Color(0x1683a1) },
-                uHorizonColor: { value: new THREE.Color(0x43a9bf) },
+                uDeepColor: { value: new THREE.Color(0x055a7a) },
+                uSurfaceColor: { value: new THREE.Color(0x1a9ec4) },
+                uHorizonColor: { value: new THREE.Color(0x5cc8dd) },
                 uFoamColor: { value: new THREE.Color(0xd4f3f3) }
             },
             vertexShader: `
@@ -307,11 +307,11 @@ import * as THREE from 'three';
 
                 vec3 skyReflection(vec3 ray) {
                     float h = clamp(ray.y * 0.5 + 0.5, 0.0, 1.0);
-                    vec3 sky = mix(vec3(0.035, 0.12, 0.16), vec3(0.12, 0.39, 0.46), smoothstep(0.26, 0.62, h));
-                    sky = mix(sky, vec3(0.025, 0.13, 0.19), smoothstep(0.62, 1.0, h));
+                    vec3 sky = mix(vec3(0.04, 0.15, 0.20), vec3(0.16, 0.48, 0.56), smoothstep(0.26, 0.62, h));
+                    sky = mix(sky, vec3(0.03, 0.16, 0.24), smoothstep(0.62, 1.0, h));
                     float sun = max(dot(ray, uSunDirection), 0.0);
-                    sky += vec3(0.62, 0.82, 0.84) * pow(sun, 100.0) * 0.22;
-                    sky += vec3(0.35, 0.6, 0.65) * pow(sun, 18.0) * 0.04;
+                    sky += vec3(0.68, 0.88, 0.92) * pow(sun, 100.0) * 0.28;
+                    sky += vec3(0.45, 0.70, 0.75) * pow(sun, 18.0) * 0.06;
                     return sky;
                 }
 
@@ -375,11 +375,11 @@ import * as THREE from 'three';
 
                     vec3 reflectedSun = reflect(-uSunDirection, normal);
                     float sunAlignment = max(dot(reflectedSun, viewDirection), 0.0);
-                    float broadGlint = pow(sunAlignment, 90.0) * 0.025;
-                    float sharpGlint = 0.0;
+                    float broadGlint = pow(sunAlignment, 70.0) * 0.035;
+                    float sharpGlint = pow(sunAlignment, 220.0) * 0.045;
 
-                    vec3 color = mix(waterColor, reflection, clamp(fresnel * 0.84 + 0.2, 0.0, 0.88));
-                    color += vec3(0.73, 0.9, 0.9) * (broadGlint + sharpGlint);
+                    vec3 color = mix(waterColor, reflection, clamp(fresnel * 0.92 + 0.25, 0.0, 0.92));
+                    color += vec3(0.78, 0.94, 0.95) * (broadGlint + sharpGlint);
 
                     float crest = smoothstep(0.48, 0.86, vElevation) * smoothstep(0.025, 0.16, vSlope);
                     float foam = crest * smoothstep(0.28, 0.75, energy) * (0.18 + energy * 0.32);
@@ -455,7 +455,11 @@ import * as THREE from 'three';
         const instantVelocity = frameScroll / Math.max(delta, 1 / 120);
         const velocityResponse = 1 - Math.exp(-delta * 7.5);
         scrollState.velocity += (instantVelocity - scrollState.velocity) * velocityResponse;
-        if (Math.abs(frameScroll) < 0.05) scrollState.velocity *= Math.exp(-delta * 5.2);
+        scrollState.velocity = THREE.MathUtils.clamp(scrollState.velocity, -800, 800);
+        if (Math.abs(frameScroll) < 0.05) {
+            scrollState.velocity *= Math.exp(-delta * 5.2);
+            if (Math.abs(scrollState.velocity) < 2) scrollState.velocity = 0;
+        }
 
         const targetEnergy = prefersReducedMotion
             ? 0
@@ -469,7 +473,7 @@ import * as THREE from 'three';
 
         const progress = cameraPath.progress;
         const targetX = Math.sin(progress * Math.PI * 0.82) * 4.2 + pointer.x * 2.2;
-        const targetY = THREE.MathUtils.lerp(isMobile ? 7.2 : 7.8, isMobile ? 8.2 : 9.1, progress) - pointer.y;
+        const targetY = THREE.MathUtils.lerp(isMobile ? 8.8 : 9.6, isMobile ? 9.8 : 10.9, progress) - pointer.y;
         const targetZ = THREE.MathUtils.lerp(17, -118, progress);
         const cameraResponse = 1 - Math.exp(-delta * 2.3);
         camera.position.x += (targetX - camera.position.x) * cameraResponse;
@@ -481,9 +485,13 @@ import * as THREE from 'three';
         const lookZ = camera.position.z - THREE.MathUtils.lerp(20, 16, progress);
         camera.lookAt(lookX, lookY, lookZ);
 
-        waterMesh.position.x = camera.position.x;
-        waterMesh.position.z = camera.position.z - 125;
-        material.uniforms.uImpulseCenter.value = camera.position.z - 16;
+        const targetWaterX = camera.position.x;
+        const targetWaterZ = camera.position.z - 125;
+        const targetImpulse = camera.position.z - 16;
+        const meshResponse = 1 - Math.exp(-delta * 4.0);
+        waterMesh.position.x += (targetWaterX - waterMesh.position.x) * meshResponse;
+        waterMesh.position.z += (targetWaterZ - waterMesh.position.z) * meshResponse;
+        material.uniforms.uImpulseCenter.value += (targetImpulse - material.uniforms.uImpulseCenter.value) * meshResponse;
         skyMesh.position.copy(camera.position);
         renderer.render(scene, camera);
     }
