@@ -5,18 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Страница не найдена | Принцип-Про</title>
     <meta name="description" content="Ошибка 404 - страница не найдена.">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/home.css">
     <link rel="stylesheet" href="css/site-theme.css">
 </head>
-<body>
+<body class="page-not-found">
 
     <div class="ambient-light ambient-light--one" aria-hidden="true"></div>
     <div class="ambient-light ambient-light--two" aria-hidden="true"></div>
 <header class="site-header" data-header>
-        <a class="brand" href="index.html" aria-label="Принцип‑Про — главная"><span class="brand-mark" aria-hidden="true">ПП</span><span class="brand-name">ПРИНЦИП‑ПРО</span></a>
+        <a class="brand" href="index.html" aria-label="Принцип‑Про — главная"><img class="brand-logo" src="images/bull-icon.png" alt="" width="46" height="46"><span class="brand-name">ПРИНЦИП‑ПРО</span></a>
         <button class="menu-button" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-navigation"><span></span><span></span></button>
         <nav class="site-nav" id="main-navigation" aria-label="Основная навигация">
             <a href="equipment.html">Оборудование</a><a href="services.html">Услуги</a><a href="portfolio.html">Проекты</a><a href="about.html">Компания</a>
@@ -25,11 +25,11 @@
     </header>
 
     <main>
-        <section class="section" style="min-height: 70vh; display: flex; align-items: center; text-align: center;">
+        <section class="section not-found">
             <div class="container">
-                <h1 style="font-size: 8rem; color: var(--accent-color); margin-bottom: 20px; line-height: 1;">404</h1>
-                <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Страница не найдена</h2>
-                <p style="color: var(--text-secondary); margin-bottom: 40px; font-size: 1.1rem;">Возможно, она была удалена, переименована или вы ошиблись в адресе.</p>
+                <h1>404</h1>
+                <h2>Страница не найдена</h2>
+                <p>Возможно, она была удалена, переименована или вы ошиблись в адресе.</p>
                 <a href="index.html" class="btn btn-primary">Вернуться на главную</a>
             </div>
         </section>

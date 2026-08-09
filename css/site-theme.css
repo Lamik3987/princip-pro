@@ -129,6 +129,16 @@ body:not(.home-page) :is(.reviews-grid, .docs-grid, .equipment-grid) > * {
 
 :focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
 
+.routing-card__action { margin-top: auto; }
+.legal-content { max-width: 800px !important; margin-inline: auto; line-height: 1.7; }
+.legal-content p + p { margin-top: 14px; }
+.not-found { min-height: 70vh; display: flex; align-items: center; text-align: center; }
+.not-found h1 { margin-bottom: 20px; color: var(--cyan); font: 500 clamp(7rem, 18vw, 11rem)/1 Manrope, Inter, sans-serif; }
+.not-found h2 { margin-bottom: 20px; font-size: clamp(2rem, 5vw, 2.5rem); }
+.not-found p { margin-bottom: 40px; color: var(--muted); font-size: 1.1rem; }
+.map-wrapper { width: 100%; height: 400px; overflow: hidden; border-radius: 12px; }
+.map-wrapper iframe { display: block; border: 0; }
+
 @media (max-width: 700px) {
     body:not(.home-page) .page-header { min-height: 48svh; padding-top: 120px; }
     body:not(.home-page) .section,
