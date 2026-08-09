@@ -1,0 +1,12 @@
+{
+  "name": "princip-pro",
+  "version": "1.0.0",
+  "description": "Принцип-Про — инженерия воды",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT"
+}
