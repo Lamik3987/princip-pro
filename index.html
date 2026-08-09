@@ -11,32 +11,20 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/home.css">
 </head>
-<body>
-    <canvas id="water-canvas" aria-hidden="true"></canvas>
+<body class="home-page">
     <div class="ambient-light ambient-light--one" aria-hidden="true"></div>
     <div class="ambient-light ambient-light--two" aria-hidden="true"></div>
 
     <header class="site-header" data-header>
         <a class="brand" href="index.html" aria-label="Принцип‑Про — главная">
-            <span class="brand-mark" aria-hidden="true">ПП</span>
+            <img src="images/main-logo.png" alt="Принцип-Про" width="38" height="38" style="object-fit: contain; border: 1px solid rgba(184,240,240,.5); display: inline-block;">
             <span class="brand-name">ПРИНЦИП‑ПРО</span>
         </a>
-
-        <button class="menu-button" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-navigation">
-            <span></span><span></span>
-        </button>
-
+        <button class="menu-button" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-navigation"><span></span><span></span></button>
         <nav class="site-nav" id="main-navigation" aria-label="Основная навигация">
-            <a href="#directions">Направления</a>
-            <a href="services.html">Услуги</a>
-            <a href="portfolio.html">Проекты</a>
-            <a href="about.html">Компания</a>
+            <a href="equipment.html">Оборудование</a><a href="services.html">Услуги</a><a href="portfolio.html">Проекты</a><a href="about.html">Компания</a>
         </nav>
-
-        <a class="header-contact" href="contact.html">
-            <span>Обсудить проект</span>
-            <span aria-hidden="true">↗</span>
-        </a>
+        <a class="header-contact" href="contact.html"><span>Обсудить проект</span><span aria-hidden="true">↗</span></a>
     </header>
 
     <main>
@@ -139,10 +127,7 @@
     </main>
 
     <footer class="site-footer">
-        <span>© 2026 Принцип‑Про</span>
-        <a href="tel:+78005507514">8 800 550‑75‑14</a>
-        <a href="mailto:mail@princip-pro.ru">mail@princip-pro.ru</a>
-        <a href="policy.html">Политика конфиденциальности</a>
+        <span>© 2026 Принцип‑Про</span><a href="tel:+78005507514">8 800 550‑75‑14</a><a href="mailto:mail@princip-pro.ru">mail@princip-pro.ru</a><a href="policy.html">Политика конфиденциальности</a>
     </footer>
 
     <div class="solution-modal" data-modal aria-hidden="true">
@@ -164,21 +149,12 @@
                     <table>
                         <tbody data-modal-specs></tbody>
                     </table>
-                    <a href="contact.html" class="modal-cta">Запросить расчёт <span>↗</span></a>
+                    <div class="modal-actions"><a href="equipment.html" class="modal-cta" data-modal-detail>Смотреть оборудование <span>↗</span></a><a href="contact.html" class="modal-cta">Запросить расчёт <span>↗</span></a></div>
                 </div>
             </div>
         </div>
     </div>
 
-    <script type="importmap">
-    {
-        "imports": {
-            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
-        }
-    }
-    </script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-    <script type="module" src="js/home.js"></script>
+    <script src="js/site-ui.js" defer></script>
 </body>
 </html>
