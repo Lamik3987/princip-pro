@@ -73,6 +73,19 @@ class StaticSiteServer {
   }
 
   async handle(request, response) {
+    const pathname = this.getPathname(request.url);
+
+    if (pathname === '/api/contact') {
+      if (request.method !== 'POST') {
+        this.send(response, 405, 'Метод не поддерживается', 'text/plain; charset=utf-8', request.method, {
+          Allow: 'POST'
+        });
+        return;
+      }
+      await this.handleContact(request, response);
+      return;
+    }
+
     if (!['GET', 'HEAD'].includes(request.method)) {
       this.send(response, 405, 'Метод не поддерживается', 'text/plain; charset=utf-8', request.method, {
         Allow: 'GET, HEAD'
@@ -80,14 +93,116 @@ class StaticSiteServer {
       return;
     }
 
+    if (pathname === '/equipment' || pathname === '/equipment/') {
+      this.send(response, 301, '', 'text/plain; charset=utf-8', request.method, {
+        Location: '/equipment.html'
+      });
+      return;
+    }
+
     try {
       const filePath = this.pathResolver.resolve(request.url, request.headers.host);
       const content = await fs.readFile(filePath);
-      const contentType = MIME_TYPES[path.extname(filePath).toLowerCase()] || 'application/octet-stream';
-      this.send(response, 200, content, contentType, request.method);
+      const ext = path.extname(filePath).toLowerCase();
+      const extraMime = ext === '.txt'
+        ? 'text/plain; charset=utf-8'
+        : ext === '.xml'
+          ? 'application/xml; charset=utf-8'
+          : 'application/octet-stream';
+      const contentType = MIME_TYPES[ext] || extraMime;
+      const cacheControl = ['.html', '.css', '.js'].includes(ext) ? 'no-cache' : 'public, max-age=86400';
+      this.send(response, 200, content, contentType, request.method, {
+        'Cache-Control': cacheControl
+      });
     } catch (error) {
       await this.handleError(error, request, response);
     }
+  }
+
+  getPathname(rawUrl = '/') {
+    try {
+      return new URL(rawUrl, 'http://localhost').pathname;
+    } catch {
+      return '/';
+    }
+  }
+
+  async handleContact(request, response) {
+    try {
+      const rawBody = await this.readJsonBody(request, 16 * 1024);
+      const payload = JSON.parse(rawBody || '{}');
+      const name = String(payload.name || '').trim();
+      const phone = String(payload.phone || '').trim();
+      const message = String(payload.message || '').trim();
+      const context = String(payload.context || '').trim();
+      const consent = payload.consent === true || payload.consent === 'true' || payload.consent === 'on';
+
+      if (name.length < 2) {
+        this.sendJson(response, 400, { ok: false, error: 'Укажите имя (минимум 2 символа).' });
+        return;
+      }
+      if (phone.replace(/\D/g, '').length < 7) {
+        this.sendJson(response, 400, { ok: false, error: 'Укажите корректный номер телефона.' });
+        return;
+      }
+      if (!consent) {
+        this.sendJson(response, 400, { ok: false, error: 'Необходимо согласие на обработку персональных данных.' });
+        return;
+      }
+
+      if (!Array.isArray(this.submissions)) {
+        this.submissions = [];
+      }
+      this.submissions.push({
+        name,
+        phone,
+        message,
+        context,
+        receivedAt: new Date().toISOString()
+      });
+
+      this.sendJson(response, 200, {
+        ok: true,
+        message: 'Заявка принята. Инженер свяжется с вами в ближайшее время.'
+      });
+    } catch (error) {
+      const status = error?.statusCode || 400;
+      const message = status === 413
+        ? 'Превышен допустимый размер запроса.'
+        : 'Некорректный формат данных заявки.';
+      this.sendJson(response, status, { ok: false, error: message });
+    }
+  }
+
+  readJsonBody(request, maxBytes) {
+    return new Promise((resolve, reject) => {
+      const chunks = [];
+      let size = 0;
+
+      request.on('data', chunk => {
+        size += chunk.length;
+        if (size > maxBytes) {
+          const err = new Error('Payload Too Large');
+          err.statusCode = 413;
+          reject(err);
+          request.destroy();
+          return;
+        }
+        chunks.push(chunk);
+      });
+
+      request.on('end', () => {
+        resolve(Buffer.concat(chunks).toString('utf8'));
+      });
+
+      request.on('error', reject);
+    });
+  }
+
+  sendJson(response, statusCode, data) {
+    this.send(response, statusCode, JSON.stringify(data), 'application/json; charset=utf-8', 'POST', {
+      'Cache-Control': 'no-store'
+    });
   }
 
   async handleError(error, request, response) {

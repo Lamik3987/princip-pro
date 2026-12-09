@@ -1,43 +1,90 @@
-﻿<!DOCTYPE html>
+﻿<!doctype html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Страница не найдена | Принцип-Про</title>
-    <meta name="description" content="Ошибка 404 - страница не найдена.">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="css/home.css">
-    <link rel="stylesheet" href="css/site-theme.css">
+    <title>Страница не найдена (404) — Принцип‑Про</title>
+    <meta name="description" content="Запрашиваемая страница не найдена. Перейдите на главную страницу или в каталог оборудования компании «Принцип‑Про».">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#e8f5fe">
+    <link rel="icon" type="image/png" href="/images/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/home.css?v=3">
+    <link rel="stylesheet" href="/css/site-theme.css?v=3">
 </head>
-<body class="page-not-found">
-
+<body class="page-404">
+    <a class="skip-link" href="#main-content">Перейти к содержимому</a>
     <div class="ambient-light ambient-light--one" aria-hidden="true"></div>
     <div class="ambient-light ambient-light--two" aria-hidden="true"></div>
-<header class="site-header" data-header>
-        <a class="brand" href="index.html" aria-label="Принцип‑Про — главная"><img class="brand-logo" src="images/bull-icon.png" alt="" width="46" height="46"><span class="brand-name">ПРИНЦИП‑ПРО</span></a>
+
+    <header class="site-header" data-header>
+        <a class="brand" href="/index.html" aria-label="Принцип‑Про — главная"><img class="brand-logo" src="/images/bull-icon.png" alt="" width="626" height="400"><span class="brand-name">ПРИНЦИП‑ПРО</span></a>
         <button class="menu-button" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-navigation"><span></span><span></span></button>
         <nav class="site-nav" id="main-navigation" aria-label="Основная навигация">
-            <a href="equipment.html">Оборудование</a><a href="services.html">Услуги</a><a href="portfolio.html">Проекты</a><a href="about.html">Компания</a>
+            <a href="/index.html">Главная</a>
+            <a href="/equipment.html">Оборудование</a>
+            <a href="/services.html">Услуги</a>
+            <a href="/portfolio.html">Проекты</a>
+            <a href="/about.html">Компания</a>
+            <a class="site-nav-cta" href="/contact.html"><span>Обсудить проект</span><span aria-hidden="true">↗</span></a>
         </nav>
-        <a class="header-contact" href="contact.html"><span>Обсудить проект</span><span aria-hidden="true">↗</span></a>
+        <a class="header-contact" href="/contact.html"><span>Обсудить проект</span><span aria-hidden="true">↗</span></a>
     </header>
 
-    <main>
-        <section class="section not-found">
-            <div class="container">
-                <h1>404</h1>
-                <h2>Страница не найдена</h2>
-                <p>Возможно, она была удалена, переименована или вы ошиблись в адресе.</p>
-                <a href="index.html" class="btn btn-primary">Вернуться на главную</a>
+    <main id="main-content" class="not-found">
+        <div class="container">
+            <h1>404</h1>
+            <h2>Страница не найдена</h2>
+            <p>Возможно, она была перемещена, удалена или в адресе допущена опечатка.</p>
+            <div class="product-hero__actions" style="justify-content:center">
+                <a href="/index.html" class="btn btn-primary">Вернуться на главную <span aria-hidden="true">↗</span></a>
+                <a href="/equipment.html" class="btn btn-outline">Каталог оборудования</a>
             </div>
-        </section>
+        </div>
     </main>
 
     <footer class="site-footer">
-        <span>© 2026 Принцип‑Про</span><a href="tel:+78005507514">8 800 550‑75‑14</a><a href="mailto:mail@princip-pro.ru">mail@princip-pro.ru</a><a href="policy.html">Политика конфиденциальности</a>
+        <div class="footer-grid">
+            <div>
+                <p class="footer-brand-title">ПРИНЦИП‑ПРО</p>
+                <p class="footer-brand-note">Проектирование, производство и автоматизация систем водоподготовки и обеззараживания воды с 2014 года.</p>
+            </div>
+            <div>
+                <p class="footer-col-title">Разделы</p>
+                <ul class="footer-list">
+                    <li><a href="/equipment.html">Оборудование</a></li>
+                    <li><a href="/services.html">Услуги</a></li>
+                    <li><a href="/portfolio.html">Проекты</a></li>
+                    <li><a href="/about.html">О компании</a></li>
+                </ul>
+            </div>
+            <div>
+                <p class="footer-col-title">Информация</p>
+                <ul class="footer-list">
+                    <li><a href="/docs.html">Документация</a></li>
+                    <li><a href="/reviews.html">Отзывы</a></li>
+                    <li><a href="/contact.html">Контакты</a></li>
+                    <li><a href="/policy.html">Политика ПДн</a></li>
+                </ul>
+            </div>
+            <div>
+                <p class="footer-col-title">Контакты</p>
+                <ul class="footer-list">
+                    <li><a href="tel:+78005507514">8 (800) 550‑75‑14</a></li>
+                    <li><a href="tel:+79186735299">+7 (918) 673‑52‑99 (сервис)</a></li>
+                    <li><a href="mailto:mail@princip-pro.ru">mail@princip-pro.ru</a></li>
+                    <li><span>г. Краснодар, ул. Зиповская, 5Б</span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 Принцип‑Про</span>
+            <a href="/policy.html">Политика конфиденциальности</a>
+        </div>
     </footer>
-    <script src="js/site-ui.js" defer></script>
+
+    <script src="/js/site-ui.js?v=3" defer></script>
 </body>
 </html>

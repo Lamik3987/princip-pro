@@ -7,8 +7,9 @@
             title: 'Электролизные установки',
             lead: 'Автоматизированное получение низкоконцентрированного гипохлорита натрия из поваренной соли непосредственно на объекте.',
             description: 'Подготовленный солевой раствор проходит через электролизёр. Полученный безопасный дезинфицирующий раствор автоматически дозируется по показаниям приборов контроля.',
-            image: 'images/equipment/index_electrolysis.png',
-            href: 'equipment/direct-electrolysis.html',
+            image: 'images/equipment/direct-electrolysis.webp',
+            href: 'equipment.html#electrolysis',
+            contactHref: 'contact.html?equipment=direct-electrolysis',
             specs: [
                 ['Производительность', 'по заданию проекта'],
                 ['Концентрация продукта', 'до 8 г/л'],
@@ -21,8 +22,9 @@
             title: 'АСУ ТП и автоматика',
             lead: 'Полный контроль технологического процесса: от локального шкафа управления до диспетчеризации всего комплекса.',
             description: 'Контроллер собирает данные с датчиков, выполняет алгоритмы и управляет исполнительными механизмами. Оператор получает мнемосхемы, архив событий и ключевых параметров.',
-            image: 'images/equipment/index_asutp.jpg',
-            href: 'equipment/control-cabinet.html',
+            image: 'images/equipment/control-cabinet.jpg',
+            href: 'equipment.html#automation',
+            contactHref: 'contact.html?equipment=control-cabinet',
             specs: [
                 ['Контроллеры', 'Siemens / ОВЕН / Schneider'],
                 ['Интерфейсы', 'Modbus, Ethernet, RS-485'],
@@ -35,8 +37,9 @@
             title: 'Системы водоподготовки',
             lead: 'Комплексные технологические линии для промышленной, питьевой и технической воды с заданными показателями качества.',
             description: 'Состав ступеней определяется анализом исходной воды: механическая и сорбционная фильтрация, обезжелезивание, умягчение, мембранное разделение и обеззараживание.',
-            image: 'images/equipment/index_watertreatment.png',
-            href: 'equipment/modular-water-treatment.html',
+            image: 'images/equipment/iron-removal.webp',
+            href: 'equipment.html#water-prep',
+            contactHref: 'contact.html?equipment=modular-water-treatment',
             specs: [
                 ['Производительность', 'индивидуальный расчёт'],
                 ['Автоматизация', 'до 100%'],
@@ -45,6 +48,46 @@
             ]
         }
     });
+
+    const QUERY_TOPICS = Object.freeze({
+        equipment: {
+            'iron-removal': 'Станция обезжелезивания',
+            'water-softener': 'Установка умягчения',
+            'reverse-osmosis': 'Система обратного осмоса',
+            'modular-water-treatment': 'Блочно-модульная станция',
+            'direct-electrolysis': 'Установка прямого электролиза',
+            'electrocoagulator': 'Электрокоагулятор',
+            'membrane-electrolysis': 'Установка мембранного электролиза',
+            'industrial-uv': 'Промышленный УФ-стерилизатор',
+            'uv-components': 'УФ-лампы и комплектующие',
+            'control-cabinet': 'Шкаф управления АСУ ТП',
+            'operator-panel': 'Панель оператора',
+            'remote-monitoring': 'Система удалённого мониторинга',
+            'water-treatment-reagents': 'Реагенты для водоочистки',
+            'filter-media': 'Фильтрующие загрузки',
+            'pumps': 'Насосное оборудование',
+            'instrumentation': 'Контрольно-измерительные приборы',
+            'pipe-fittings': 'Трубопроводная арматура'
+        },
+        service: {
+            'design': 'Проектирование систем водоочистки',
+            'montazh': 'Монтаж оборудования',
+            'audit': 'Технический аудит систем водоочистки',
+            'modernization': 'Модернизация и оптимизация',
+            'pnr': 'Пусконаладочные работы',
+            'repair': 'Ремонт и сервисное обслуживание'
+        },
+        document: {
+            'certificate': 'Сертификат соответствия ГОСТ',
+            'sro': 'Допуск СРО и лицензии',
+            'sez': 'Санитарно-эпидемиологическое заключение / СГР',
+            'iso-9001': 'Сертификат ISO 9001',
+            'manuals': 'Технические паспорта и руководства',
+            'standards': 'Перечень ГОСТ и СанПиН'
+        }
+    });
+
+    const FOCUSABLE_SELECTOR = 'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
     class PageScrollLock {
         constructor(body) {
@@ -80,7 +123,7 @@
         }
 
         update() {
-            this.header.classList.toggle('is-scrolled', window.scrollY > 30);
+            this.header.classList.toggle('is-scrolled', window.scrollY > 24);
         }
     }
 
@@ -109,41 +152,70 @@
             const currentPath = window.location.pathname;
             const isEquipmentDetail = currentPath.includes('/equipment/');
 
-            this.nav.querySelectorAll('a').forEach(link => {
+            this.nav.querySelectorAll('a:not(.site-nav-cta)').forEach(link => {
                 const linkPath = new URL(link.href, document.baseURI).pathname;
                 const isCurrent = linkPath === currentPath
+                    || (currentPath === '/' && linkPath.endsWith('/index.html'))
                     || (isEquipmentDetail && linkPath.endsWith('/equipment.html'));
-                link.toggleAttribute('aria-current', isCurrent);
-                if (isCurrent) link.setAttribute('aria-current', 'page');
+                if (isCurrent) {
+                    link.setAttribute('aria-current', 'page');
+                } else {
+                    link.removeAttribute('aria-current');
+                }
             });
         }
 
         toggle() {
             const shouldOpen = this.button.getAttribute('aria-expanded') !== 'true';
-            shouldOpen ? this.open() : this.close();
+            shouldOpen ? this.open() : this.close(true);
         }
 
         open() {
+            this.nav.classList.add('is-ready', 'is-open');
             this.button.setAttribute('aria-expanded', 'true');
             this.button.setAttribute('aria-label', 'Закрыть меню');
-            this.nav.classList.add('is-open');
             this.scrollLock.lock('navigation');
         }
 
-        close() {
+        close(restoreFocus = false) {
             if (!this.button || !this.nav) return;
+            const wasOpen = this.nav.classList.contains('is-open');
             this.button.setAttribute('aria-expanded', 'false');
             this.button.setAttribute('aria-label', 'Открыть меню');
             this.nav.classList.remove('is-open');
             this.scrollLock.unlock('navigation');
+            if (wasOpen && restoreFocus === true) {
+                this.button.focus();
+            }
         }
 
         handleKeydown(event) {
-            if (event.key === 'Escape') this.close();
+            if (!this.nav.classList.contains('is-open')) return;
+            if (event.key === 'Escape') {
+                this.close(true);
+                return;
+            }
+            if (event.key !== 'Tab') return;
+
+            const focusables = [this.button, ...this.nav.querySelectorAll(FOCUSABLE_SELECTOR)];
+            if (focusables.length === 0) return;
+
+            const first = focusables[0];
+            const last = focusables.at(-1);
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
         }
 
         handleResize() {
-            if (window.innerWidth > 900) this.close();
+            if (window.innerWidth > 900) {
+                this.nav.classList.remove('is-ready');
+                this.close(false);
+            }
         }
     }
 
@@ -194,23 +266,30 @@
             this.setText('[data-modal-description]', solution.description);
 
             const image = this.modal.querySelector('[data-modal-image]');
-            image.src = solution.image;
-            image.alt = solution.title;
+            if (image) {
+                image.src = solution.image;
+                image.alt = solution.title;
+            }
 
             const specs = this.modal.querySelector('[data-modal-specs]');
-            const rows = solution.specs.map(([label, value]) => {
-                const row = document.createElement('tr');
-                [label, value].forEach(text => {
-                    const cell = document.createElement('td');
-                    cell.textContent = text;
-                    row.appendChild(cell);
+            if (specs) {
+                const rows = solution.specs.map(([label, value]) => {
+                    const row = document.createElement('tr');
+                    [label, value].forEach(text => {
+                        const cell = document.createElement('td');
+                        cell.textContent = text;
+                        row.appendChild(cell);
+                    });
+                    return row;
                 });
-                return row;
-            });
-            specs.replaceChildren(...rows);
+                specs.replaceChildren(...rows);
+            }
 
             const detailLink = this.modal.querySelector('[data-modal-detail]');
             if (detailLink) detailLink.href = solution.href;
+
+            const contactLink = this.modal.querySelector('[data-modal-contact]');
+            if (contactLink && solution.contactHref) contactLink.href = solution.contactHref;
         }
 
         setText(selector, value) {
@@ -236,20 +315,115 @@
             }
             if (event.key !== 'Tab') return;
 
-            const focusable = [...this.panel.querySelectorAll(
-                'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-            )];
+            const focusable = [...this.panel.querySelectorAll(FOCUSABLE_SELECTOR)];
             if (focusable.length === 0) return;
 
             const first = focusable[0];
             const last = focusable.at(-1);
-            if (event.shiftKey && document.activeElement === first) {
+            if (event.shiftKey && (document.activeElement === first || document.activeElement === this.panel)) {
                 event.preventDefault();
                 last.focus();
             } else if (!event.shiftKey && document.activeElement === last) {
                 event.preventDefault();
                 first.focus();
             }
+        }
+    }
+
+    class ContactFormController {
+        constructor(form) {
+            this.form = form;
+            this.contextText = '';
+            this.statusEl = form?.querySelector('[data-form-status]') || null;
+            this.contextEl = form?.querySelector('[data-form-context]') || form?.parentElement?.querySelector('[data-form-context]') || null;
+            this.handleSubmit = this.handleSubmit.bind(this);
+        }
+
+        init() {
+            if (!this.form) return;
+            this.applyQueryContext();
+            this.form.addEventListener('submit', this.handleSubmit);
+        }
+
+        applyQueryContext() {
+            const params = new URLSearchParams(window.location.search);
+            const entries = [
+                ['equipment', 'Оборудование'],
+                ['service', 'Услуга'],
+                ['document', 'Документ']
+            ];
+
+            for (const [key, prefix] of entries) {
+                const raw = params.get(key);
+                if (!raw) continue;
+                const label = QUERY_TOPICS[key]?.[raw] || raw;
+                this.contextText = `${prefix}: ${label}`;
+                if (this.contextEl) {
+                    this.contextEl.textContent = `Запрос по теме — ${this.contextText}`;
+                    this.contextEl.hidden = false;
+                }
+                const messageField = this.form.querySelector('textarea[name="message"]');
+                if (messageField && !messageField.value.trim()) {
+                    messageField.value = `Здравствуйте! Интересует: ${label}. Прошу связаться для расчёта и консультации.`;
+                }
+                break;
+            }
+        }
+
+        async handleSubmit(event) {
+            event.preventDefault();
+            const formData = new FormData(this.form);
+            const name = String(formData.get('name') || '').trim();
+            const phone = String(formData.get('phone') || '').trim();
+            const message = String(formData.get('message') || '').trim();
+            const consent = this.form.querySelector('input[name="consent"]')?.checked ?? true;
+
+            if (name.length < 2) {
+                this.setStatus('Пожалуйста, укажите ваше имя.', true);
+                return;
+            }
+            if (phone.replace(/\D/g, '').length < 7) {
+                this.setStatus('Пожалуйста, укажите корректный номер телефона.', true);
+                return;
+            }
+            if (!consent) {
+                this.setStatus('Необходимо согласие с политикой конфиденциальности.', true);
+                return;
+            }
+
+            const submitButton = this.form.querySelector('button[type="submit"]');
+            if (submitButton) submitButton.disabled = true;
+            this.setStatus('Отправка заявки...', false);
+
+            try {
+                if (window.location.protocol === 'file:') {
+                    throw new Error('offline');
+                }
+                const response = await fetch('/api/contact', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, phone, message, context: this.contextText, consent })
+                });
+                const data = await response.json().catch(() => ({}));
+                if (!response.ok) {
+                    throw new Error(data.error || 'Не удалось отправить заявку.');
+                }
+                this.form.reset();
+                if (this.contextEl) this.contextEl.hidden = true;
+                this.setStatus(data.message || 'Заявка принята. Инженер свяжется с вами в ближайшее время.', false);
+            } catch (error) {
+                const fallback = 'Не удалось отправить заявку через сайт. Позвоните нам по номеру 8 (800) 550-75-14 или напишите на mail@princip-pro.ru.';
+                this.setStatus(error.message && error.message !== 'offline' ? error.message : fallback, true);
+            } finally {
+                if (submitButton) submitButton.disabled = false;
+            }
+        }
+
+        setStatus(text, isError) {
+            if (!this.statusEl) return;
+            this.statusEl.hidden = false;
+            this.statusEl.textContent = text;
+            this.statusEl.className = `form-status ${isError ? 'is-error' : 'is-success'}`;
         }
     }
 
@@ -268,7 +442,8 @@
                     modal: documentRoot.querySelector('[data-modal]'),
                     scrollLock: this.scrollLock,
                     solutions: SOLUTIONS
-                })
+                }),
+                new ContactFormController(documentRoot.querySelector('.contact-form'))
             ];
         }
 

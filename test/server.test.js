@@ -66,4 +66,46 @@ test('StaticSiteServer serves GET, HEAD, 404 and 405 responses', async t => {
   const unsupported = await request(site.server, '/', 'POST');
   assert.equal(unsupported.statusCode, 405);
   assert.equal(unsupported.headers.allow, 'GET, HEAD');
+
+  const equipmentDir = await request(site.server, '/equipment/');
+  assert.equal(equipmentDir.statusCode, 301);
+  assert.equal(equipmentDir.headers.location, '/equipment.html');
+});
+
+test('StaticSiteServer handles POST /api/contact validation and storage', async t => {
+  const site = new StaticSiteServer({ rootDirectory, host: '127.0.0.1', port: 0 });
+  await new Promise(resolve => site.server.listen(0, '127.0.0.1', resolve));
+  t.after(() => new Promise(resolve => site.server.close(resolve)));
+
+  const baseUrl = `http://127.0.0.1:${site.server.address().port}`;
+
+  const badMethod = await fetch(`${baseUrl}/api/contact`, { method: 'GET' });
+  assert.equal(badMethod.status, 405);
+  assert.equal(badMethod.headers.get('allow'), 'POST');
+
+  const noConsent = await fetch(`${baseUrl}/api/contact`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name: 'Иван', phone: '+7 (918) 123-45-67', consent: false })
+  });
+  assert.equal(noConsent.status, 400);
+  const noConsentData = await noConsent.json();
+  assert.equal(noConsentData.ok, false);
+
+  const okResponse = await fetch(`${baseUrl}/api/contact`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      name: 'Иван Петров',
+      phone: '+7 (918) 123-45-67',
+      message: 'Нужна станция обезжелезивания на 15 м³/ч',
+      context: 'Оборудование: Станция обезжелезивания',
+      consent: true
+    })
+  });
+  assert.equal(okResponse.status, 200);
+  const okData = await okResponse.json();
+  assert.equal(okData.ok, true);
+  assert.equal(site.submissions.length, 1);
+  assert.equal(site.submissions[0].name, 'Иван Петров');
 });

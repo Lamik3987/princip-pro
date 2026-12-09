@@ -1,132 +1,201 @@
-﻿<!DOCTYPE html>
+﻿<!doctype html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Реализованные проекты компании «Принцип-Про». Портфолио выполненных работ по водоочистке.">
-    <meta property="og:title" content="Наши объекты | Принцип-Про">
-    <meta property="og:description" content="Реализованные проекты компании «Принцип-Про». Портфолио выполненных работ по водоочистке.">
+    <title>Реализованные проекты — Принцип‑Про</title>
+    <meta name="description" content="Реализованные проекты компании «Принцип‑Про». Портфолио выполненных объектов по водоочистке и электролизу.">
+    <meta name="theme-color" content="#e8f5fe">
+    <meta property="og:title" content="Реализованные проекты — Принцип‑Про">
+    <meta property="og:description" content="Более 500 успешно запущенных объектов водоподготовки и обеззараживания воды по всей России.">
     <meta property="og:type" content="website">
-    <title>Наши объекты | Принцип-Про</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="css/home.css">
-    <link rel="stylesheet" href="css/site-theme.css">
+    <link rel="stylesheet" href="css/home.css?v=3">
+    <link rel="stylesheet" href="css/site-theme.css?v=3">
 </head>
 <body class="page-portfolio">
-
+    <a class="skip-link" href="#main-content">Перейти к содержимому</a>
     <div class="ambient-light ambient-light--one" aria-hidden="true"></div>
     <div class="ambient-light ambient-light--two" aria-hidden="true"></div>
-<header class="site-header" data-header>
-        <a class="brand" href="index.html" aria-label="Принцип‑Про — главная"><img class="brand-logo" src="images/bull-icon.png" alt="" width="46" height="46"><span class="brand-name">ПРИНЦИП‑ПРО</span></a>
+
+    <header class="site-header" data-header>
+        <a class="brand" href="index.html" aria-label="Принцип‑Про — главная"><img class="brand-logo" src="images/bull-icon.png" alt="" width="626" height="400"><span class="brand-name">ПРИНЦИП‑ПРО</span></a>
         <button class="menu-button" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-navigation"><span></span><span></span></button>
         <nav class="site-nav" id="main-navigation" aria-label="Основная навигация">
-            <a href="equipment.html">Оборудование</a><a href="services.html">Услуги</a><a href="portfolio.html">Проекты</a><a href="about.html">Компания</a>
+            <a href="index.html">Главная</a>
+            <a href="equipment.html">Оборудование</a>
+            <a href="services.html">Услуги</a>
+            <a href="portfolio.html">Проекты</a>
+            <a href="about.html">Компания</a>
+            <a class="site-nav-cta" href="contact.html"><span>Обсудить проект</span><span aria-hidden="true">↗</span></a>
         </nav>
         <a class="header-contact" href="contact.html"><span>Обсудить проект</span><span aria-hidden="true">↗</span></a>
     </header>
 
-    <section class="page-header">
-        <div class="container">
-            <div class="breadcrumbs">
-                <a href="index.html">Главная</a> <span>/</span> <span>Наши объекты</span>
+    <main id="main-content">
+        <section class="page-header">
+            <div class="container">
+                <div class="breadcrumbs">
+                    <a href="index.html">Главная</a> <span aria-hidden="true">/</span> <span>Проекты</span>
+                </div>
+                <h1>Реализованные проекты</h1>
+                <p>Примеры промышленных, коммунальных и коммерческих объектов, на которых работает наше оборудование.</p>
             </div>
-            <h1>Наши объекты</h1>
-            <p>Фотографии и описания объектов, на которых успешно функционирует наше оборудование.</p>
-        </div>
-    </section>
+        </section>
 
-    <section class="section">
-        <div class="container">
-            <h2 class="section-title">Реализованные проекты</h2>
-            <p class="section-subtitle">Более 500 успешно запущенных объектов по всей России.</p>
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">Ключевые объекты</h2>
+                <p class="section-subtitle">Более 500 успешно запущенных объектов водоподготовки и обеззараживания по всей России.</p>
 
-            <div class="projects-grid reveal">
-                <div class="project-item">
-                    <div class="project-image-placeholder">
-                        <img src="images/equipment/reverse-osmosis.jpg" alt="Водоподготовка для молокозавода">
-                    </div>
-                    <div class="project-info">
-                        <h3>Водоподготовка для молокозавода</h3>
-                        <p>Московская обл., производительность 50 м³/ч</p>
-                    </div>
+                <div class="projects-grid">
+                    <article class="project-item">
+                        <div class="project-image-placeholder">
+                            <img src="images/equipment/reverse-osmosis.jpg" alt="Водоподготовка для молокозавода" width="1600" height="1201" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>Водоподготовка для молокозавода</h3>
+                            <p>Московская обл., производительность 50 м³/ч</p>
+                            <div class="project-actions">
+                                <span class="project-tag">Обратный осмос</span>
+                                <a href="equipment/reverse-osmosis.html" class="btn btn-sm btn-outline">Решение <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-item">
+                        <div class="project-image-placeholder">
+                            <img src="images/equipment/water-softener.webp" alt="Очистка воды для котельной" width="1280" height="961" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>Очистка воды для котельной</h3>
+                            <p>Краснодарский край, система умягчения</p>
+                            <div class="project-actions">
+                                <span class="project-tag">Умягчение</span>
+                                <a href="equipment/water-softener.html" class="btn btn-sm btn-outline">Решение <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-item">
+                        <div class="project-image-placeholder">
+                            <img src="images/equipment/modular-station.webp" alt="Блочно-модульная станция" width="1280" height="960" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>Блочно‑модульная станция</h3>
+                            <p>Ростовская обл., водоснабжение посёлка</p>
+                            <div class="project-actions">
+                                <span class="project-tag">Контейнерный блок</span>
+                                <a href="equipment/modular-water-treatment.html" class="btn btn-sm btn-outline">Решение <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-item">
+                        <div class="project-image-placeholder">
+                            <img src="images/equipment/direct-electrolysis.webp" alt="Электролизная установка" width="1280" height="961" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>Электролизная установка</h3>
+                            <p>Волгоградская обл., обеззараживание воды</p>
+                            <div class="project-actions">
+                                <span class="project-tag">Электролиз</span>
+                                <a href="equipment/direct-electrolysis.html" class="btn btn-sm btn-outline">Решение <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-item">
+                        <div class="project-image-placeholder">
+                            <img src="images/equipment/cottage-filtration.webp" alt="Водоочистка коттеджного посёлка" width="1280" height="961" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>Водоочистка коттеджного посёлка</h3>
+                            <p>Ленинградская обл., 120 домов</p>
+                            <div class="project-actions">
+                                <span class="project-tag">Обезжелезивание</span>
+                                <a href="equipment/iron-removal.html" class="btn btn-sm btn-outline">Решение <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-item">
+                        <div class="project-image-placeholder">
+                            <img src="images/equipment/company-plant.webp" alt="Промышленная станция" width="1280" height="961" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>Промышленная станция</h3>
+                            <p>Самарская обл., пищевое производство</p>
+                            <div class="project-actions">
+                                <span class="project-tag">АСУ ТП и водоподготовка</span>
+                                <a href="equipment/control-cabinet.html" class="btn btn-sm btn-outline">Решение <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </div>
+                    </article>
                 </div>
+            </div>
+        </section>
 
-                <div class="project-item">
-                    <div class="project-image-placeholder">
-                        <img src="images/equipment/softener.jpg" alt="Очистка воды для котельной">
+        <section class="cta-section cta-section--shared" aria-labelledby="portfolio-cta-title">
+            <div class="container">
+                <div class="cta-wrapper">
+                    <div class="cta-content">
+                        <p class="section-kicker">Новый проект</p>
+                        <h2 id="portfolio-cta-title">Хотите увидеть релевантные кейсы?</h2>
+                        <p>Покажем похожие решения и обсудим, как адаптировать опыт наших проектов под ваш объект.</p>
                     </div>
-                    <div class="project-info">
-                        <h3>Очистка воды для котельной</h3>
-                        <p>Краснодарский край, система умягчения</p>
-                    </div>
-                </div>
-
-                <div class="project-item">
-                    <div class="project-image-placeholder">
-                        <img src="images/equipment/bms.jpg" alt="Блочно-модульная станция">
-                    </div>
-                    <div class="project-info">
-                        <h3>Блочно-модульная станция</h3>
-                        <p>Ростовская обл., водоснабжение посёлка</p>
-                    </div>
-                </div>
-
-                <div class="project-item">
-                    <div class="project-image-placeholder">
-                        <img src="images/equipment/electrolysis.jpg" alt="Электролизная установка">
-                    </div>
-                    <div class="project-info">
-                        <h3>Электролизная установка</h3>
-                        <p>Волгоградская обл., обеззараживание воды</p>
-                    </div>
-                </div>
-
-                <div class="project-item">
-                    <div class="project-image-placeholder">
-                        <img src="images/equipment/water-treatment.jpg" alt="Водоочистка коттеджного посёлка">
-                    </div>
-                    <div class="project-info">
-                        <h3>Водоочистка коттеджного посёлка</h3>
-                        <p>Ленинградская обл., 120 домов</p>
-                    </div>
-                </div>
-
-                <div class="project-item">
-                    <div class="project-image-placeholder">
-                        <img src="images/equipment/montage.jpg" alt="Промышленная станция">
-                    </div>
-                    <div class="project-info">
-                        <h3>Промышленная станция</h3>
-                        <p>Самарская обл., пищевое производство</p>
+                    <div class="cta-aside">
+                        <a class="btn btn-primary cta-link" href="contact.html">Обсудить проект <span aria-hidden="true">↗</span></a>
+                        <p class="cta-policy">Форма заявки на странице контактов. <a href="policy.html">Политика конфиденциальности</a>.</p>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <section class="cta-section cta-section--shared reveal" aria-labelledby="portfolio-cta-title">
-        <div class="container">
-            <div class="cta-wrapper">
-                <div class="cta-content">
-                    <p class="section-kicker">Новый проект</p>
-                    <h2 id="portfolio-cta-title">Хотите увидеть больше проектов?</h2>
-                    <p>Покажем релевантные решения и обсудим, как применить опыт наших проектов на вашем объекте.</p>
-                    <a class="btn btn-primary cta-link" href="contact.html">Обсудить проект <span aria-hidden="true">↗</span></a>
-                    <p class="cta-policy">Форма заявки находится на странице контактов. Отправляя её, вы соглашаетесь с <a href="policy.html">политикой конфиденциальности</a>.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
     <footer class="site-footer">
-        <span>© 2026 Принцип‑Про</span><a href="tel:+78005507514">8 800 550‑75‑14</a><a href="mailto:mail@princip-pro.ru">mail@princip-pro.ru</a><a href="policy.html">Политика конфиденциальности</a>
+        <div class="footer-grid">
+            <div>
+                <p class="footer-brand-title">ПРИНЦИП‑ПРО</p>
+                <p class="footer-brand-note">Проектирование, производство и автоматизация систем водоподготовки и обеззараживания воды с 2014 года.</p>
+            </div>
+            <div>
+                <p class="footer-col-title">Разделы</p>
+                <ul class="footer-list">
+                    <li><a href="equipment.html">Оборудование</a></li>
+                    <li><a href="services.html">Услуги</a></li>
+                    <li><a href="portfolio.html">Проекты</a></li>
+                    <li><a href="about.html">О компании</a></li>
+                </ul>
+            </div>
+            <div>
+                <p class="footer-col-title">Информация</p>
+                <ul class="footer-list">
+                    <li><a href="docs.html">Документация</a></li>
+                    <li><a href="reviews.html">Отзывы</a></li>
+                    <li><a href="contact.html">Контакты</a></li>
+                    <li><a href="policy.html">Политика ПДн</a></li>
+                </ul>
+            </div>
+            <div>
+                <p class="footer-col-title">Контакты</p>
+                <ul class="footer-list">
+                    <li><a href="tel:+78005507514">8 (800) 550‑75‑14</a></li>
+                    <li><a href="tel:+79186735299">+7 (918) 673‑52‑99 (сервис)</a></li>
+                    <li><a href="mailto:mail@princip-pro.ru">mail@princip-pro.ru</a></li>
+                    <li><span>г. Краснодар, ул. Зиповская, 5Б</span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 Принцип‑Про</span>
+            <a href="policy.html">Политика конфиденциальности</a>
+        </div>
     </footer>
 
-    <script src="js/site-ui.js" defer></script>
+    <script src="js/site-ui.js?v=3" defer></script>
 </body>
 </html>
-

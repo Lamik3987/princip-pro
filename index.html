@@ -3,73 +3,204 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Принцип‑Про — проектирование и производство систем водоподготовки, электролизных установок и АСУ ТП.">
-    <meta name="theme-color" content="#06141d">
+    <meta name="description" content="Принцип‑Про — проектирование, производство и автоматизация систем водоподготовки, электролизных установок и шкафов АСУ ТП.">
+    <meta name="theme-color" content="#e8f5fe">
+    <meta property="og:title" content="Принцип‑Про — системы водоподготовки и автоматизации">
+    <meta property="og:description" content="Станции обезжелезивания, умягчения, обратный осмос, блочно‑модульные комплексы, электролизные установки и АСУ ТП под ключ.">
+    <meta property="og:type" content="website">
     <title>Принцип‑Про — инженерия воды</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/home.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/home.css?v=3">
 </head>
 <body class="home-page">
+    <a class="skip-link" href="#main-content">Перейти к содержимому</a>
     <div class="ambient-light ambient-light--one" aria-hidden="true"></div>
     <div class="ambient-light ambient-light--two" aria-hidden="true"></div>
 
     <header class="site-header" data-header>
         <a class="brand" href="index.html" aria-label="Принцип‑Про — главная">
-            <img class="brand-logo" src="images/bull-icon.png" alt="" width="46" height="46">
+            <img class="brand-logo" src="images/bull-icon.png" alt="" width="626" height="400">
             <span class="brand-name">ПРИНЦИП‑ПРО</span>
         </a>
         <button class="menu-button" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-navigation"><span></span><span></span></button>
         <nav class="site-nav" id="main-navigation" aria-label="Основная навигация">
-            <a href="equipment.html">Оборудование</a><a href="services.html">Услуги</a><a href="portfolio.html">Проекты</a><a href="about.html">Компания</a>
+            <a href="index.html">Главная</a>
+            <a href="equipment.html">Оборудование</a>
+            <a href="services.html">Услуги</a>
+            <a href="portfolio.html">Проекты</a>
+            <a href="about.html">Компания</a>
+            <a class="site-nav-cta" href="contact.html"><span>Обсудить проект</span><span aria-hidden="true">↗</span></a>
         </nav>
         <a class="header-contact" href="contact.html"><span>Обсудить проект</span><span aria-hidden="true">↗</span></a>
     </header>
 
-    <main>
+    <main id="main-content">
         <section class="hero" id="top" aria-labelledby="hero-title">
-            <div class="hero-copy">
-                <p class="eyebrow"><span></span> Инженерия воды · с 2014 года</p>
-                <h1 id="hero-title">ПРИНЦИП<br>ПРО</h1>
-                <p class="hero-subtitle">Проектируем, производим и автоматизируем системы, которые управляют водой.</p>
-                <a class="hero-cta" href="contact.html">
-                    <span>Обсудить задачу</span>
-                    <span aria-hidden="true">↗</span>
+            <div class="hero-caustics" aria-hidden="true"></div>
+
+            <div class="hero-grid">
+                <div class="hero-copy">
+                    <p class="eyebrow"><span></span> Инженерия воды · с 2014 года</p>
+                    <h1 id="hero-title">ПРИНЦИП‑ПРО</h1>
+                    <p class="hero-subtitle">Проектируем, производим и автоматизируем промышленные и муниципальные системы водоподготовки, электролиза и АСУ ТП под параметры вашего объекта.</p>
+                    <div class="hero-actions">
+                        <a class="hero-cta" href="contact.html">
+                            <span>Обсудить задачу</span>
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                        <a class="hero-secondary" href="equipment.html">
+                            <span>Каталог оборудования</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-brand-lockup">
+                    <img class="hero-brand-symbol" src="images/bull-icon.png" alt="Эмблема Принцип‑Про" width="626" height="400">
+                    <strong>ПРИНЦИП‑ПРО</strong>
+                    <span>Оборудование для очистки воды</span>
+                    <div class="hero-brand-tags" aria-label="Быстрый переход в каталог">
+                        <a href="equipment.html#water-prep">Водоподготовка</a>
+                        <a href="equipment.html#electrolysis">Электролиз</a>
+                        <a href="equipment.html#automation">АСУ ТП</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-bottom">
+                <a class="scroll-cue" href="#featured-equipment" aria-label="Перейти к оборудованию">
+                    <span class="scroll-line"></span>
+                    <span>Оборудование и решения</span>
                 </a>
+                <div class="hero-meta" aria-label="Ключевые показатели">
+                    <span>С 2014 года</span>
+                    <span>500+ объектов</span>
+                    <span>Сервис 24/7</span>
+                </div>
             </div>
 
-            <div class="hero-brand-lockup" aria-hidden="true">
-                <img class="hero-brand-symbol" src="images/bull-icon.png" alt="" width="626" height="400">
-                <strong>ПРИНЦИП‑ПРО</strong>
-                <span>Оборудование для очистки воды</span>
+            <div class="hero-wave" aria-hidden="true">
+                <svg class="wave-back" viewBox="0 0 2880 120" preserveAspectRatio="none">
+                    <path d="M0,58 C240,98 480,98 720,58 C960,18 1200,18 1440,58 C1680,98 1920,98 2160,58 C2400,18 2640,18 2880,58 L2880,120 L0,120 Z"/>
+                </svg>
+                <svg class="wave-mid" viewBox="0 0 2880 120" preserveAspectRatio="none">
+                    <path d="M0,70 C240,34 480,34 720,70 C960,106 1200,106 1440,70 C1680,34 1920,34 2160,70 C2400,106 2640,106 2880,70 L2880,120 L0,120 Z"/>
+                </svg>
+                <svg class="wave-front" viewBox="0 0 2880 120" preserveAspectRatio="none">
+                    <path d="M0,78 C240,106 480,106 720,78 C960,50 1200,50 1440,78 C1680,106 1920,106 2160,78 C2400,50 2640,50 2880,78 L2880,120 L0,120 Z"/>
+                </svg>
             </div>
-
-            <div class="hero-meta" aria-label="Ключевые направления">
-                <span>Проектирование</span>
-                <span>Производство</span>
-                <span>АСУ ТП</span>
-            </div>
-
-            <a class="scroll-cue" href="#directions" aria-label="Перейти к направлениям">
-                <span class="scroll-line"></span>
-                <span>Исследовать</span>
-            </a>
         </section>
 
-        <section class="flow-statement" aria-label="Подход компании">
-            <p class="section-kicker">Единый технологический поток</p>
-            <h2>От анализа среды<br>до точного управления.</h2>
-            <p>Соединяем механику, химию и программное управление в надёжные промышленные системы.</p>
+        <section class="featured-equipment" id="featured-equipment" aria-labelledby="featured-equipment-title">
+            <div class="home-section-head">
+                <div>
+                    <p class="section-kicker">Что мы производим и поставляем</p>
+                    <h2 id="featured-equipment-title">Ключевое оборудование</h2>
+                    <p>Серийные и индивидуальные установки водоочистки, обеззараживания и автоматизации с заводской проверкой.</p>
+                </div>
+                <a class="section-more-link" href="equipment.html">Весь каталог (17) <span aria-hidden="true">↗</span></a>
+            </div>
+
+            <div class="home-equipment-grid">
+                <article class="home-equipment-card">
+                    <div class="home-equipment-media">
+                        <img src="images/equipment/iron-removal.webp" alt="Станция обезжелезивания воды" width="1280" height="1000" loading="lazy">
+                    </div>
+                    <div class="home-equipment-body">
+                        <span class="home-equipment-cat">Водоподготовка</span>
+                        <h3>Станция обезжелезивания</h3>
+                        <p>Комплексы аэрации и каталитической фильтрации для удаления железа, марганца и сероводорода.</p>
+                        <div class="home-equipment-foot">
+                            <span class="home-equipment-price">от 85 000 ₽</span>
+                            <a class="home-equipment-btn" href="equipment/iron-removal.html">Подробнее <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="home-equipment-card">
+                    <div class="home-equipment-media">
+                        <img src="images/equipment/water-softener.webp" alt="Установка умягчения воды" width="1280" height="961" loading="lazy">
+                    </div>
+                    <div class="home-equipment-body">
+                        <span class="home-equipment-cat">Водоподготовка</span>
+                        <h3>Установка умягчения</h3>
+                        <p>Ионообменные системы непрерывного действия для снижения жёсткости и защиты котельных от накипи.</p>
+                        <div class="home-equipment-foot">
+                            <span class="home-equipment-price">от 65 000 ₽</span>
+                            <a class="home-equipment-btn" href="equipment/water-softener.html">Подробнее <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="home-equipment-card">
+                    <div class="home-equipment-media">
+                        <img src="images/equipment/reverse-osmosis.jpg" alt="Промышленная система обратного осмоса" width="1600" height="1201" loading="lazy">
+                    </div>
+                    <div class="home-equipment-body">
+                        <span class="home-equipment-cat">Мембранные технологии</span>
+                        <h3>Система обратного осмоса</h3>
+                        <p>Промышленные установки глубокого обессоливания воды с узлом химической промывки (CIP).</p>
+                        <div class="home-equipment-foot">
+                            <span class="home-equipment-price">от 120 000 ₽</span>
+                            <a class="home-equipment-btn" href="equipment/reverse-osmosis.html">Подробнее <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="home-equipment-card">
+                    <div class="home-equipment-media">
+                        <img src="images/equipment/modular-station.webp" alt="Блочно-модульная станция водоподготовки" width="1280" height="960" loading="lazy">
+                    </div>
+                    <div class="home-equipment-body">
+                        <span class="home-equipment-cat">Под ключ</span>
+                        <h3>Блочно‑модульная станция</h3>
+                        <p>Готовые комплексы очистки воды в утеплённых контейнерах для быстрой установки на объекте.</p>
+                        <div class="home-equipment-foot">
+                            <span class="home-equipment-price">от 1 500 000 ₽</span>
+                            <a class="home-equipment-btn" href="equipment/modular-water-treatment.html">Подробнее <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="home-equipment-card">
+                    <div class="home-equipment-media">
+                        <img src="images/equipment/direct-electrolysis.webp" alt="Установка прямого электролиза" width="1280" height="961" loading="lazy">
+                    </div>
+                    <div class="home-equipment-body">
+                        <span class="home-equipment-cat">Электролиз</span>
+                        <h3>Установка прямого электролиза</h3>
+                        <p>Безреагентное обеззараживание и синтез активного хлора непосредственно на месте потребления.</p>
+                        <div class="home-equipment-foot">
+                            <span class="home-equipment-price">от 250 000 ₽</span>
+                            <a class="home-equipment-btn" href="equipment/direct-electrolysis.html">Подробнее <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="home-equipment-card">
+                    <div class="home-equipment-media">
+                        <img src="images/equipment/control-cabinet.jpg" alt="Шкаф управления АСУ ТП" width="960" height="1280" loading="lazy">
+                    </div>
+                    <div class="home-equipment-body">
+                        <span class="home-equipment-cat">Автоматизация</span>
+                        <h3>Шкаф управления АСУ ТП</h3>
+                        <p>Щиты автоматизации на ПЛК, панели оператора HMI и удалённая диспетчеризация станций.</p>
+                        <div class="home-equipment-foot">
+                            <span class="home-equipment-price">от 150 000 ₽</span>
+                            <a class="home-equipment-btn" href="equipment/control-cabinet.html">Подробнее <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </div>
+                </article>
+            </div>
         </section>
 
         <section class="directions" id="directions" aria-labelledby="directions-title">
             <div class="section-heading">
-                <div>
-                    <p class="section-kicker">Оборудование и услуги</p>
-                    <h2 id="directions-title">Три направления.<br>Один принцип.</h2>
-                </div>
-                <p>Каждое решение рассчитывается под исходную воду, производительность и инфраструктуру объекта.</p>
+                <p class="section-kicker">Основные технологии</p>
+                <h2 id="directions-title">Три направления. Один принцип.</h2>
             </div>
 
             <div class="direction-grid">
@@ -79,8 +210,8 @@
                         <svg viewBox="0 0 48 48"><path d="M15 8h18M18 8v8l-8 20c-.8 2 1 4 3 4h22c2 0 3.8-2 3-4l-8-20V8M14 30h20M19 25h.01M27 34h.01"/></svg>
                     </span>
                     <span class="card-content">
-                        <strong>Электролизные<br>установки</strong>
-                        <small>Получение безопасного гипохлорита натрия непосредственно на объекте.</small>
+                        <strong>Электролизные установки</strong>
+                        <small>Получение безопасного гипохлорита натрия и коагулянтов непосредственно на объекте.</small>
                     </span>
                     <span class="card-action">Технические данные <b>↗</b></span>
                 </button>
@@ -91,8 +222,8 @@
                         <svg viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="32" rx="3"/><path d="M16 16h16v10H16zM16 33h4M24 33h8M24 8V3M15 8V3M33 8V3M24 45v-5M15 45v-5M33 45v-5M8 24H3M8 15H3M8 33H3M45 24h-5M45 15h-5M45 33h-5"/></svg>
                     </span>
                     <span class="card-content">
-                        <strong>АСУ ТП и<br>автоматика</strong>
-                        <small>Шкафы управления, диспетчеризация и контроль технологических процессов.</small>
+                        <strong>АСУ ТП и автоматика</strong>
+                        <small>Шкафы управления, диспетчеризация и контроль технологических процессов 24/7.</small>
                     </span>
                     <span class="card-action">Технические данные <b>↗</b></span>
                 </button>
@@ -103,37 +234,117 @@
                         <svg viewBox="0 0 48 48"><path d="M24 5S10 21 10 31a14 14 0 0 0 28 0C38 21 24 5 24 5Z"/><path d="M17 32c1 4 4 6 8 6"/></svg>
                     </span>
                     <span class="card-content">
-                        <strong>Водо-<br>подготовка</strong>
-                        <small>Фильтрация, умягчение, обратный осмос и комплексная очистка воды.</small>
+                        <strong>Системы водоподготовки</strong>
+                        <small>Фильтрация, умягчение, обратный осмос и блочно‑модульные станции водоочистки.</small>
                     </span>
                     <span class="card-action">Технические данные <b>↗</b></span>
                 </button>
             </div>
         </section>
 
+        <section class="home-services" aria-labelledby="home-services-title">
+            <div class="home-section-head">
+                <div>
+                    <p class="section-kicker">Инженерное сопровождение</p>
+                    <h2 id="home-services-title">Услуги от проекта до сервиса</h2>
+                    <p>Берём объект в работу на любом этапе — от анализа воды и 3D‑проекта до круглосуточного сервиса.</p>
+                </div>
+                <a class="section-more-link" href="services.html">Все услуги <span aria-hidden="true">↗</span></a>
+            </div>
+
+            <div class="home-services-grid">
+                <a class="home-service-card" href="services.html#design">
+                    <h3>Проектирование и расчёт</h3>
+                    <p>Химический и бактериологический анализ воды, разработка ТЗ, 3D‑компоновка и рабочая документация.</p>
+                    <span>Подробнее об услуге →</span>
+                </a>
+                <a class="home-service-card" href="services.html#montazh">
+                    <h3>Монтаж и обвязка</h3>
+                    <p>Доставка станций, трубопроводная обвязка НПВХ и нержавеющей сталью, электромонтаж шкафов.</p>
+                    <span>Подробнее об услуге →</span>
+                </a>
+                <a class="home-service-card" href="services.html#audit">
+                    <h3>Технический аудит</h3>
+                    <p>Диагностика действующих очистных сооружений, поиск узких мест и расчёт экономии реагентов.</p>
+                    <span>Подробнее об услуге →</span>
+                </a>
+                <a class="home-service-card" href="services.html#modernization">
+                    <h3>Модернизация станций</h3>
+                    <p>Повышение производительности, замена насосных групп и внедрение современной автоматики АСУ ТП.</p>
+                    <span>Подробнее об услуге →</span>
+                </a>
+                <a class="home-service-card" href="services.html#pnr">
+                    <h3>Пусконаладочные работы</h3>
+                    <p>Калибровка датчиков, вывод технологических режимов под нагрузкой и обучение персонала.</p>
+                    <span>Подробнее об услуге →</span>
+                </a>
+                <a class="home-service-card" href="services.html#repair">
+                    <h3>Сервис и поставка ЗИП</h3>
+                    <p>Плановая перезагрузка фильтров, замена УФ‑ламп, ремонт насосов и выезд службы 24/7.</p>
+                    <span>Подробнее об услуге →</span>
+                </a>
+            </div>
+        </section>
+
         <section class="engineering" aria-labelledby="engineering-title">
-            <div class="engineering-index">04</div>
+            <div class="engineering-index" aria-hidden="true">04</div>
             <div class="engineering-copy">
                 <p class="section-kicker">Инженерный цикл</p>
-                <h2 id="engineering-title">Берём ответственность<br>за весь процесс.</h2>
+                <h2 id="engineering-title">Полная ответственность за результат.</h2>
                 <ol class="process-list">
-                    <li><span>01</span><strong>Исследование</strong><small>Анализ воды и технический аудит объекта</small></li>
-                    <li><span>02</span><strong>Проектирование</strong><small>Расчёт технологии и выпуск документации</small></li>
-                    <li><span>03</span><strong>Реализация</strong><small>Производство, монтаж и пусконаладка</small></li>
-                    <li><span>04</span><strong>Поддержка</strong><small>Сервис, модернизация и удалённый контроль</small></li>
+                    <li><span>01</span><strong>Исследование</strong><small>Анализ исходной воды и технический аудит объекта</small></li>
+                    <li><span>02</span><strong>Проектирование</strong><small>Расчёт технологии и выпуск проектной документации</small></li>
+                    <li><span>03</span><strong>Реализация</strong><small>Собственное производство, монтаж и пусконаладка</small></li>
+                    <li><span>04</span><strong>Поддержка</strong><small>Сервис 24/7, модернизация и удалённый контроль</small></li>
                 </ol>
             </div>
         </section>
 
         <section class="project-cta" aria-labelledby="cta-title">
             <p class="section-kicker">Есть инженерная задача?</p>
-            <h2 id="cta-title">Давайте найдём<br>точное решение.</h2>
+            <h2 id="cta-title">Подберём решение под ваш анализ воды.</h2>
             <a href="contact.html">Обсудить проект <span aria-hidden="true">↗</span></a>
         </section>
     </main>
 
     <footer class="site-footer">
-        <span>© 2026 Принцип‑Про</span><a href="tel:+78005507514">8 800 550‑75‑14</a><a href="mailto:mail@princip-pro.ru">mail@princip-pro.ru</a><a href="policy.html">Политика конфиденциальности</a>
+        <div class="footer-grid">
+            <div>
+                <p class="footer-brand-title">ПРИНЦИП‑ПРО</p>
+                <p class="footer-brand-note">Проектирование, производство и автоматизация систем водоподготовки и обеззараживания воды с 2014 года.</p>
+            </div>
+            <div>
+                <p class="footer-col-title">Разделы</p>
+                <ul class="footer-list">
+                    <li><a href="equipment.html">Оборудование</a></li>
+                    <li><a href="services.html">Услуги</a></li>
+                    <li><a href="portfolio.html">Проекты</a></li>
+                    <li><a href="about.html">О компании</a></li>
+                </ul>
+            </div>
+            <div>
+                <p class="footer-col-title">Информация</p>
+                <ul class="footer-list">
+                    <li><a href="docs.html">Документация</a></li>
+                    <li><a href="reviews.html">Отзывы</a></li>
+                    <li><a href="contact.html">Контакты</a></li>
+                    <li><a href="policy.html">Политика ПДн</a></li>
+                </ul>
+            </div>
+            <div>
+                <p class="footer-col-title">Контакты</p>
+                <ul class="footer-list">
+                    <li><a href="tel:+78005507514">8 (800) 550‑75‑14</a></li>
+                    <li><a href="tel:+79186735299">+7 (918) 673‑52‑99 (сервис)</a></li>
+                    <li><a href="mailto:mail@princip-pro.ru">mail@princip-pro.ru</a></li>
+                    <li><span>г. Краснодар, ул. Зиповская, 5Б</span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 Принцип‑Про</span>
+            <a href="policy.html">Политика конфиденциальности</a>
+        </div>
     </footer>
 
     <div class="solution-modal" id="solution-modal" data-modal aria-hidden="true">
@@ -143,7 +354,7 @@
             <div class="modal-topline"><span data-modal-number>01</span><span>Техническое направление</span></div>
             <div class="modal-grid">
                 <div class="modal-visual">
-                    <img data-modal-image src="" alt="">
+                    <img data-modal-image src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="1280" height="960">
                     <span>Пример исполнения</span>
                 </div>
                 <div class="modal-copy">
@@ -155,12 +366,15 @@
                     <table>
                         <tbody data-modal-specs></tbody>
                     </table>
-                    <div class="modal-actions"><a href="equipment.html" class="modal-cta" data-modal-detail>Смотреть оборудование <span>↗</span></a><a href="contact.html" class="modal-cta">Запросить расчёт <span>↗</span></a></div>
+                    <div class="modal-actions">
+                        <a href="equipment.html" class="modal-cta modal-cta--primary" data-modal-detail>Смотреть раздел <span>↗</span></a>
+                        <a href="contact.html" class="modal-cta" data-modal-contact>Запросить расчёт <span>↗</span></a>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <script src="js/site-ui.js" defer></script>
+    <script src="js/site-ui.js?v=3" defer></script>
 </body>
 </html>

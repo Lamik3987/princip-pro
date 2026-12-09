@@ -41,7 +41,15 @@ class SiteAuditor {
     this.requirePattern(html, /<html\b[^>]*\blang="ru"/i, displayPath, 'не указан lang="ru"');
     this.requirePattern(html, /<title>[^<]+<\/title>/i, displayPath, 'отсутствует непустой title');
     this.requirePattern(html, /<meta\s+name="description"\s+content="[^"]+"/i, displayPath, 'отсутствует meta description');
+    this.requirePattern(html, /<main\b/i, displayPath, 'отсутствует семантический тег <main>');
+    this.requirePattern(html, /<link\b[^>]*rel="icon"/i, displayPath, 'отсутствует иконка rel="icon"');
     this.requirePattern(html, /<h1\b/i, displayPath, 'отсутствует заголовок h1');
+    if (/\bfa-file-certificate\b/i.test(html)) {
+      this.errors.push(`${displayPath}: использована Pro-иконка Font Awesome fa-file-certificate`);
+    }
+    if (/\b(?:href|src)=""/i.test(html)) {
+      this.errors.push(`${displayPath}: найден пустой атрибут href или src`);
+    }
 
     this.auditDuplicateIds(html, displayPath);
     this.auditLocalReferences(html, file, displayPath);
@@ -74,8 +82,15 @@ class SiteAuditor {
         continue;
       }
 
+      if (displayPath === '404.html' && !reference.startsWith('/')) {
+        this.errors.push(`${displayPath}: локальная ссылка должна начинаться с "/" (${reference})`);
+      }
+
       const cleanReference = reference.split(/[?#]/)[0];
-      const target = path.resolve(path.dirname(file), decodeURIComponent(cleanReference));
+      const decoded = decodeURIComponent(cleanReference);
+      const target = decoded.startsWith('/')
+        ? path.resolve(this.rootDirectory, decoded.slice(1))
+        : path.resolve(path.dirname(file), decoded);
       if (!fs.existsSync(target)) {
         this.errors.push(`${displayPath}: не найден локальный ресурс ${reference}`);
       }
