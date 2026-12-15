@@ -9,7 +9,7 @@
             description: 'Подготовленный солевой раствор проходит через электролизёр. Полученный безопасный дезинфицирующий раствор автоматически дозируется по показаниям приборов контроля.',
             image: 'images/equipment/direct-electrolysis.webp',
             href: 'equipment.html#electrolysis',
-            contactHref: 'contact.html?equipment=direct-electrolysis',
+            contactHref: 'contact.html?equipment=electrolysis-line',
             specs: [
                 ['Производительность', 'по заданию проекта'],
                 ['Концентрация продукта', 'до 8 г/л'],
@@ -24,7 +24,7 @@
             description: 'Контроллер собирает данные с датчиков, выполняет алгоритмы и управляет исполнительными механизмами. Оператор получает мнемосхемы, архив событий и ключевых параметров.',
             image: 'images/equipment/control-cabinet.jpg',
             href: 'equipment.html#automation',
-            contactHref: 'contact.html?equipment=control-cabinet',
+            contactHref: 'contact.html?equipment=automation-line',
             specs: [
                 ['Контроллеры', 'Siemens / ОВЕН / Schneider'],
                 ['Интерфейсы', 'Modbus, Ethernet, RS-485'],
@@ -39,7 +39,7 @@
             description: 'Состав ступеней определяется анализом исходной воды: механическая и сорбционная фильтрация, обезжелезивание, умягчение, мембранное разделение и обеззараживание.',
             image: 'images/equipment/iron-removal.webp',
             href: 'equipment.html#water-prep',
-            contactHref: 'contact.html?equipment=modular-water-treatment',
+            contactHref: 'contact.html?equipment=water-line',
             specs: [
                 ['Производительность', 'индивидуальный расчёт'],
                 ['Автоматизация', 'до 100%'],
@@ -51,23 +51,27 @@
 
     const QUERY_TOPICS = Object.freeze({
         equipment: {
-            'iron-removal': 'Станция обезжелезивания',
+            'iron-removal': 'Станция водоподготовки',
             'water-softener': 'Установка умягчения',
             'reverse-osmosis': 'Система обратного осмоса',
-            'modular-water-treatment': 'Блочно-модульная станция',
+            'ultrafiltration': 'Установка ультрафильтрационная (30 м³/ч)',
+            'modular-water-treatment': 'Блочно‑модульная станция',
             'direct-electrolysis': 'Установка прямого электролиза',
             'electrocoagulator': 'Электрокоагулятор',
             'membrane-electrolysis': 'Установка мембранного электролиза',
-            'industrial-uv': 'Промышленный УФ-стерилизатор',
-            'uv-components': 'УФ-лампы и комплектующие',
+            'industrial-uv': 'Промышленный УФ‑стерилизатор',
+            'uv-components': 'УФ‑лампы и комплектующие',
             'control-cabinet': 'Шкаф управления АСУ ТП',
             'operator-panel': 'Панель оператора',
             'remote-monitoring': 'Система удалённого мониторинга',
             'water-treatment-reagents': 'Реагенты для водоочистки',
             'filter-media': 'Фильтрующие загрузки',
             'pumps': 'Насосное оборудование',
-            'instrumentation': 'Контрольно-измерительные приборы',
-            'pipe-fittings': 'Трубопроводная арматура'
+            'instrumentation': 'Контрольно‑измерительные приборы',
+            'pipe-fittings': 'Трубопроводная арматура',
+            'water-line': 'Системы водоподготовки',
+            'electrolysis-line': 'Электролизные установки',
+            'automation-line': 'АСУ ТП и автоматика'
         },
         service: {
             'design': 'Проектирование систем водоочистки',
@@ -78,12 +82,13 @@
             'repair': 'Ремонт и сервисное обслуживание'
         },
         document: {
-            'certificate': 'Сертификат соответствия ГОСТ',
+            'certificate': 'Сертификат соответствия ГОСТ / ТР ТС',
             'sro': 'Допуск СРО и лицензии',
-            'sez': 'Санитарно-эпидемиологическое заключение / СГР',
+            'sez': 'Заключение СЭЗ и СГР',
             'iso-9001': 'Сертификат ISO 9001',
             'manuals': 'Технические паспорта и руководства',
-            'standards': 'Перечень ГОСТ и СанПиН'
+            'standards': 'Перечень ГОСТ и СанПиН',
+            'tender-pack': 'Комплект документов для тендера и экспертизы'
         }
     });
 
@@ -334,15 +339,72 @@
         constructor(form) {
             this.form = form;
             this.contextText = '';
+            this.lastAutoMessage = '';
             this.statusEl = form?.querySelector('[data-form-status]') || null;
             this.contextEl = form?.querySelector('[data-form-context]') || form?.parentElement?.querySelector('[data-form-context]') || null;
+            this.topicSelect = form?.querySelector('[data-topic-select]') || null;
+            this.messageField = form?.querySelector('textarea[name="message"]') || null;
             this.handleSubmit = this.handleSubmit.bind(this);
+            this.handleTopicChange = this.handleTopicChange.bind(this);
         }
 
         init() {
             if (!this.form) return;
             this.applyQueryContext();
+            this.topicSelect?.addEventListener('change', this.handleTopicChange);
             this.form.addEventListener('submit', this.handleSubmit);
+        }
+
+        buildTemplateMessage(key, label) {
+            if (key === 'document') {
+                return `Прошу направить: ${label}.`;
+            }
+            if (key === 'service') {
+                return `Прошу подготовить коммерческое предложение по услуге «${label}».\nГород / объект: `;
+            }
+            return `Прошу выполнить расчёт: ${label}.\nТребуемая производительность (м³/ч): \nИсточник / параметры воды: `;
+        }
+
+        setTopic(key, prefix, raw, label) {
+            this.contextText = `${prefix}: ${label}`;
+            if (this.contextEl) {
+                this.contextEl.textContent = `Тема запроса — ${this.contextText}`;
+                this.contextEl.hidden = false;
+            }
+            if (this.topicSelect) {
+                const value = `${key}:${raw}`;
+                const exists = Array.from(this.topicSelect.options).some(opt => opt.value === value);
+                if (!exists) {
+                    const opt = new Option(label, value);
+                    this.topicSelect.add(opt);
+                }
+                this.topicSelect.value = value;
+            }
+            if (this.messageField) {
+                const current = this.messageField.value.trim();
+                if (!current || current === this.lastAutoMessage.trim()) {
+                    const nextMsg = this.buildTemplateMessage(key, label);
+                    this.messageField.value = nextMsg;
+                    this.lastAutoMessage = nextMsg;
+                }
+            }
+        }
+
+        handleTopicChange() {
+            const val = this.topicSelect?.value || '';
+            if (!val) {
+                this.contextText = '';
+                if (this.contextEl) this.contextEl.hidden = true;
+                if (this.messageField && this.messageField.value.trim() === this.lastAutoMessage.trim()) {
+                    this.messageField.value = '';
+                    this.lastAutoMessage = '';
+                }
+                return;
+            }
+            const [key, raw] = val.split(':');
+            const prefixMap = { equipment: 'Оборудование', service: 'Услуга', document: 'Документация' };
+            const label = QUERY_TOPICS[key]?.[raw] || this.topicSelect.selectedOptions[0]?.textContent || raw;
+            this.setTopic(key, prefixMap[key] || 'Запрос', raw, label);
         }
 
         applyQueryContext() {
@@ -350,22 +412,14 @@
             const entries = [
                 ['equipment', 'Оборудование'],
                 ['service', 'Услуга'],
-                ['document', 'Документ']
+                ['document', 'Документация']
             ];
 
             for (const [key, prefix] of entries) {
                 const raw = params.get(key);
                 if (!raw) continue;
                 const label = QUERY_TOPICS[key]?.[raw] || raw;
-                this.contextText = `${prefix}: ${label}`;
-                if (this.contextEl) {
-                    this.contextEl.textContent = `Запрос по теме — ${this.contextText}`;
-                    this.contextEl.hidden = false;
-                }
-                const messageField = this.form.querySelector('textarea[name="message"]');
-                if (messageField && !messageField.value.trim()) {
-                    messageField.value = `Здравствуйте! Интересует: ${label}. Прошу связаться для расчёта и консультации.`;
-                }
+                this.setTopic(key, prefix, raw, label);
                 break;
             }
         }
@@ -397,26 +451,78 @@
 
             try {
                 if (window.location.protocol === 'file:') {
-                    throw new Error('offline');
+                    throw new Error('static-host');
                 }
                 const response = await fetch('/api/contact', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ name, phone, message, context: this.contextText, consent })
                 });
+                const contentType = response.headers.get('content-type') || '';
+                if (!contentType.includes('application/json')) {
+                    throw new Error('static-host');
+                }
                 const data = await response.json().catch(() => ({}));
                 if (!response.ok) {
                     throw new Error(data.error || 'Не удалось отправить заявку.');
                 }
                 this.form.reset();
+                this.contextText = '';
+                this.lastAutoMessage = '';
                 if (this.contextEl) this.contextEl.hidden = true;
                 this.setStatus(data.message || 'Заявка принята. Инженер свяжется с вами в ближайшее время.', false);
             } catch (error) {
-                const fallback = 'Не удалось отправить заявку через сайт. Позвоните нам по номеру 8 (800) 550-75-14 или напишите на mail@princip-pro.ru.';
-                this.setStatus(error.message && error.message !== 'offline' ? error.message : fallback, true);
+                if (error.message && error.message !== 'static-host' && error.name !== 'TypeError') {
+                    this.setStatus(error.message, true);
+                } else {
+                    this.setStaticFallbackStatus({ name, phone, message, context: this.contextText });
+                }
             } finally {
                 if (submitButton) submitButton.disabled = false;
             }
+        }
+
+        setStaticFallbackStatus({ name, phone, message, context }) {
+            if (!this.statusEl) return;
+            const subject = context ? `Заявка с сайта Принцип‑Про: ${context}` : 'Заявка с сайта Принцип‑Про';
+            const bodyLines = [
+                context ? `Тема: ${context}` : null,
+                `Имя: ${name}`,
+                `Телефон: ${phone}`,
+                message ? `Задача:\n${message}` : null
+            ].filter(Boolean).join('\n');
+
+            this.statusEl.hidden = false;
+            this.statusEl.className = 'form-status is-success';
+            this.statusEl.replaceChildren();
+
+            const note = document.createElement('p');
+            note.textContent = 'На статическом хостинге отправка на сервер недоступна — отправьте готовое письмо в один клик на mail@princip-pro.ru или скопируйте текст заявки:';
+            this.statusEl.appendChild(note);
+
+            const actions = document.createElement('div');
+            actions.className = 'form-status-actions';
+
+            const mailLink = document.createElement('a');
+            mailLink.className = 'btn btn-sm btn-primary';
+            mailLink.href = `mailto:mail@princip-pro.ru?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines)}`;
+            mailLink.textContent = 'Отправить на почту ↗';
+
+            const copyBtn = document.createElement('button');
+            copyBtn.type = 'button';
+            copyBtn.className = 'btn btn-sm btn-outline';
+            copyBtn.textContent = 'Скопировать заявку';
+            copyBtn.addEventListener('click', async () => {
+                try {
+                    await navigator.clipboard.writeText(bodyLines);
+                    copyBtn.textContent = 'Скопировано!';
+                } catch {
+                    copyBtn.textContent = 'Позвоните: 8 (800) 550‑75‑14';
+                }
+            });
+
+            actions.append(mailLink, copyBtn);
+            this.statusEl.appendChild(actions);
         }
 
         setStatus(text, isError) {

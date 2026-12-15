@@ -168,43 +168,6 @@ p, li { color: var(--muted); }
     min-width: 0;
 }
 
-/* Light Blueprint Placeholder for Missing Product Photos */
-.media-placeholder {
-    width: 100%;
-    height: 100%;
-    min-height: 180px;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    text-align: center;
-    border-radius: var(--radius-md, 16px);
-    background:
-        linear-gradient(rgba(3, 105, 161, .07) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(3, 105, 161, .07) 1px, transparent 1px),
-        #eef7fe;
-    background-size: 24px 24px;
-    color: var(--muted);
-}
-.media-placeholder svg {
-    width: 40px;
-    height: 40px;
-    stroke: var(--cyan);
-    fill: none;
-    stroke-width: 1.5;
-    opacity: .9;
-}
-.media-placeholder span {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: var(--cyan);
-}
-.media-placeholder small { font-size: 12px; color: var(--muted); max-width: 240px; }
-
 /* Equipment Catalog */
 .page-equipment .category-section {
     padding-block: 44px;
@@ -580,6 +543,13 @@ p, li { color: var(--muted); }
     font-weight: 500;
 }
 .form-group { margin-bottom: 14px; }
+.form-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+}
 .form-control {
     width: 100%;
     padding: 12px 14px;
@@ -591,9 +561,10 @@ p, li { color: var(--muted); }
     font-size: 14px;
     transition: border-color .2s, background .2s, box-shadow .2s;
 }
+select.form-control { cursor: pointer; }
 .form-control::placeholder { color: #54738b; }
 .form-control:focus { outline: none; border-color: var(--cyan); background: #ffffff; box-shadow: 0 0 0 3px rgba(14, 165, 233, .14); }
-textarea.form-control { resize: vertical; min-height: 96px; }
+textarea.form-control { resize: vertical; min-height: 110px; }
 
 .form-consent {
     display: flex;
@@ -623,6 +594,12 @@ textarea.form-control { resize: vertical; min-height: 96px; }
 }
 .form-status.is-success { border-color: #0284c7; background: #e0f2fe; color: var(--ink); font-weight: 500; }
 .form-status.is-error { border-color: #dc2626; background: #fef2f2; color: #991b1b; }
+.form-status-actions {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
 
 .map-section { padding: 0 0 48px; background: var(--surface); }
 .map-wrapper {

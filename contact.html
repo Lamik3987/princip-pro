@@ -14,8 +14,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/home.css?v=3">
-    <link rel="stylesheet" href="css/site-theme.css?v=3">
+    <link rel="stylesheet" href="css/home.css?v=4">
+    <link rel="stylesheet" href="css/site-theme.css?v=4">
 </head>
 <body class="page-contact">
     <a class="skip-link" href="#main-content">Перейти к содержимому</a>
@@ -86,6 +86,54 @@
                         <h2>Отправить заявку</h2>
                         <p class="form-context" hidden data-form-context></p>
                         <form class="contact-form" method="post" action="/api/contact" data-contact-form>
+                            <div class="form-group">
+                                <label class="form-label" for="contact-topic">Тема запроса</label>
+                                <select id="contact-topic" name="topic" class="form-control" data-topic-select>
+                                    <option value="">Общий вопрос / подбор системы</option>
+                                    <optgroup label="Направления">
+                                        <option value="equipment:water-line">Системы водоподготовки</option>
+                                        <option value="equipment:electrolysis-line">Электролизные установки</option>
+                                        <option value="equipment:automation-line">АСУ ТП и автоматика</option>
+                                    </optgroup>
+                                    <optgroup label="Оборудование">
+                                        <option value="equipment:iron-removal">Станция водоподготовки</option>
+                                        <option value="equipment:water-softener">Установка умягчения</option>
+                                        <option value="equipment:reverse-osmosis">Система обратного осмоса</option>
+                                        <option value="equipment:ultrafiltration">Установка ультрафильтрационная (30 м³/ч)</option>
+                                        <option value="equipment:modular-water-treatment">Блочно‑модульная станция</option>
+                                        <option value="equipment:direct-electrolysis">Установка прямого электролиза</option>
+                                        <option value="equipment:electrocoagulator">Электрокоагулятор</option>
+                                        <option value="equipment:membrane-electrolysis">Установка мембранного электролиза</option>
+                                        <option value="equipment:industrial-uv">Промышленный УФ‑стерилизатор</option>
+                                        <option value="equipment:uv-components">УФ‑лампы и комплектующие</option>
+                                        <option value="equipment:control-cabinet">Шкаф управления АСУ ТП</option>
+                                        <option value="equipment:operator-panel">Панель оператора</option>
+                                        <option value="equipment:remote-monitoring">Система удалённого мониторинга</option>
+                                        <option value="equipment:water-treatment-reagents">Реагенты для водоочистки</option>
+                                        <option value="equipment:filter-media">Фильтрующие загрузки</option>
+                                        <option value="equipment:pumps">Насосное оборудование</option>
+                                        <option value="equipment:instrumentation">Контрольно‑измерительные приборы</option>
+                                        <option value="equipment:pipe-fittings">Трубопроводная арматура</option>
+                                    </optgroup>
+                                    <optgroup label="Услуги">
+                                        <option value="service:design">Проектирование систем водоочистки</option>
+                                        <option value="service:montazh">Монтаж оборудования</option>
+                                        <option value="service:audit">Технический аудит</option>
+                                        <option value="service:modernization">Модернизация и оптимизация</option>
+                                        <option value="service:pnr">Пусконаладочные работы</option>
+                                        <option value="service:repair">Ремонт и сервисное обслуживание</option>
+                                    </optgroup>
+                                    <optgroup label="Документация">
+                                        <option value="document:certificate">Сертификат соответствия ГОСТ / ТР ТС</option>
+                                        <option value="document:sro">Допуск СРО и лицензии</option>
+                                        <option value="document:sez">Заключение СЭЗ и СГР</option>
+                                        <option value="document:iso-9001">Сертификат ISO 9001</option>
+                                        <option value="document:manuals">Технические паспорта и руководства</option>
+                                        <option value="document:standards">Перечень ГОСТ и СанПиН</option>
+                                        <option value="document:tender-pack">Комплект документов для тендера и экспертизы</option>
+                                    </optgroup>
+                                </select>
+                            </div>
                             <div class="form-group">
                                 <label class="sr-only" for="contact-name">Ваше имя</label>
                                 <input id="contact-name" type="text" name="name" class="form-control" placeholder="Ваше имя" autocomplete="name" required>
@@ -168,6 +216,6 @@
         </div>
     </footer>
 
-    <script src="js/site-ui.js?v=3" defer></script>
+    <script src="js/site-ui.js?v=4" defer></script>
 </body>
 </html>
