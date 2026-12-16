@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/home.css?v=4">
+    <link rel="stylesheet" href="css/home.css?v=5">
 </head>
 <body class="home-page">
     <a class="skip-link" href="#main-content">Перейти к содержимому</a>
@@ -30,7 +30,7 @@
             <a href="index.html">Главная</a>
             <a href="equipment.html">Оборудование</a>
             <a href="services.html">Услуги</a>
-            <a href="portfolio.html">Проекты</a>
+            <a href="portfolio.html">Проекты и фото</a>
             <a href="about.html">Компания</a>
             <a class="site-nav-cta" href="contact.html"><span>Обсудить проект</span><span aria-hidden="true">↗</span></a>
         </nav>
@@ -53,6 +53,9 @@
                         </a>
                         <a class="hero-secondary" href="equipment.html">
                             <span>Каталог оборудования</span>
+                        </a>
+                        <a class="hero-secondary" href="portfolio.html">
+                            <span>Реализованные проекты</span>
                         </a>
                     </div>
                 </div>
@@ -94,7 +97,7 @@
             </div>
         </section>
 
-        <section class="featured-equipment" id="featured-equipment" aria-labelledby="featured-equipment-title">
+        <section class="featured-equipment" id="featured-equipment" aria-labelledby="featured-equipment-title" data-lightbox-scope>
             <div class="home-section-head">
                 <div>
                     <p class="section-kicker">Мы разрабатываем, производим и поставляем</p>
@@ -246,6 +249,110 @@
             </div>
         </section>
 
+        <section class="home-projects" id="home-projects" aria-labelledby="home-projects-title" data-lightbox-scope>
+            <div class="home-section-head">
+                <div>
+                    <p class="section-kicker">Фотографии оборудования и объектов</p>
+                    <h2 id="home-projects-title">Реализованные проекты и фото</h2>
+                    <p>Реальные сборки на производстве и смонтированные узлы на объектах. Нажмите на любую фотографию, чтобы приблизить её на весь экран.</p>
+                </div>
+                <a class="section-more-link" href="portfolio.html">Все проекты и фото <span aria-hidden="true">↗</span></a>
+            </div>
+
+            <div class="home-projects-grid">
+                <article class="home-project-card">
+                    <div class="home-project-media">
+                        <img src="images/gallery/water-columns-1.webp" alt="Станция водоподготовки с напорными колоннами и трубной обвязкой НПВХ" width="1600" height="1200" loading="lazy" data-lightbox-title="Станция водоподготовки с фильтрующими колоннами" data-lightbox-desc="Промышленный узел аэрации, обезжелезивания и автоматической промывки с обвязкой НПВХ и коллектором КИП." data-lightbox-href="equipment/iron-removal.html">
+                    </div>
+                    <div class="home-project-body">
+                        <h3>Фильтрационный узел с автоматикой</h3>
+                        <p>Станция обезжелезивания и аэрации на корпусах FRP с трубной обвязкой НПВХ и шкафом управления.</p>
+                        <div class="home-project-foot">
+                            <span class="home-project-cat">Водоподготовка</span>
+                            <a class="home-project-link" href="equipment/iron-removal.html">Подробнее <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="home-project-card">
+                    <div class="home-project-media">
+                        <img src="images/gallery/modular-exterior-1.webp" alt="Блочно-модульная станция водоподготовки в утеплённом контейнере" width="1600" height="738" loading="lazy" data-lightbox-title="Блочно‑модульная станция в контейнерном исполнении" data-lightbox-desc="Готовый утеплённый блок-контейнер заводской сборки для быстрого монтажа и запуска водоочистки на площадке заказчика." data-lightbox-href="equipment/modular-water-treatment.html">
+                    </div>
+                    <div class="home-project-body">
+                        <h3>Блочно‑модульный комплекс водоочистки</h3>
+                        <p>Утеплённая контейнерная станция полной заводской готовности для круглогодичной эксплуатации.</p>
+                        <div class="home-project-foot">
+                            <span class="home-project-cat">Под ключ</span>
+                            <a class="home-project-link" href="equipment/modular-water-treatment.html">Подробнее <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="home-project-card">
+                    <div class="home-project-media">
+                        <img src="images/gallery/membrane-elsol-1.webp" alt="Установка мембранного электролиза ЭЛСОЛ на раме из нержавеющей стали" width="1600" height="1134" loading="lazy" data-lightbox-title="Установка мембранного электролиза «ЭЛСОЛ»" data-lightbox-desc="Комплектная электролизная установка для получения низкоконцентрированного гипохлорита натрия непосредственно на объекте." data-lightbox-href="equipment/membrane-electrolysis.html">
+                    </div>
+                    <div class="home-project-body">
+                        <h3>Электролизная установка «ЭЛСОЛ»</h3>
+                        <p>Синтез гипохлорита натрия из раствора поваренной соли на собственной раме с автоматическим управлением.</p>
+                        <div class="home-project-foot">
+                            <span class="home-project-cat">Электролиз</span>
+                            <a class="home-project-link" href="equipment/membrane-electrolysis.html">Подробнее <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="home-project-card">
+                    <div class="home-project-media">
+                        <img src="images/gallery/direct-station-4.webp" alt="Станция прямого электролиза и узел дозирования реагентов" width="1600" height="1201" loading="lazy" data-lightbox-title="Узел прямого электролиза в цеховом помещении" data-lightbox-desc="Смонтированная электролизная линия с ротаметрами контроля потока, солерастворителем и ёмкостью продукта." data-lightbox-href="equipment/direct-electrolysis.html">
+                    </div>
+                    <div class="home-project-body">
+                        <h3>Линия прямого электролиза на объекте</h3>
+                        <p>Безреагентное обеззараживание воды на потоке с расходомерным контролем и защитной автоматикой.</p>
+                        <div class="home-project-foot">
+                            <span class="home-project-cat">Электролиз</span>
+                            <a class="home-project-link" href="equipment/direct-electrolysis.html">Подробнее <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="home-project-card">
+                    <div class="home-project-media">
+                        <img src="images/gallery/softener-cascade-2.webp" alt="Каскад ионообменных колонн промышленного умягчения воды" width="1600" height="1201" loading="lazy" data-lightbox-title="Каскад умягчения непрерывного действия" data-lightbox-desc="Четырёхколонная промышленная система умягчения воды с солевым баком и автоматическими клапанами Clack." data-lightbox-href="equipment/water-softener.html">
+                    </div>
+                    <div class="home-project-body">
+                        <h3>Каскад промышленного умягчения</h3>
+                        <p>Многоколонная система ионообменного умягчения для непрерывной подпитки паровых и водогрейных котлов.</p>
+                        <div class="home-project-foot">
+                            <span class="home-project-cat">Водоподготовка</span>
+                            <a class="home-project-link" href="equipment/water-softener.html">Подробнее <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="home-project-card">
+                    <div class="home-project-media">
+                        <img src="images/gallery/asutp-inside-1.webp" alt="Внутренний монтаж шкафа управления АСУ ТП на базе ПЛК" width="1200" height="1600" loading="lazy" data-lightbox-title="Шкаф автоматизации АСУ ТП (внутренний монтаж)" data-lightbox-desc="Компоновка силовой защиты, клеммных сборок, источников питания и промышленного контроллера собственной сборки." data-lightbox-href="equipment/control-cabinet.html">
+                    </div>
+                    <div class="home-project-body">
+                        <h3>Шкаф автоматики и диспетчеризации</h3>
+                        <p>Промышленная сборка щитов АСУ ТП на ПЛК с маркировкой линий и проверкой под нагрузкой на стенде.</p>
+                        <div class="home-project-foot">
+                            <span class="home-project-cat">АСУ ТП</span>
+                            <a class="home-project-link" href="equipment/control-cabinet.html">Подробнее <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="home-projects-cta">
+                <a class="home-projects-all-btn" href="portfolio.html">
+                    <span>Смотреть все реализованные проекты и фото</span>
+                    <span aria-hidden="true">↗</span>
+                </a>
+            </div>
+        </section>
+
         <section class="directions" id="directions" aria-labelledby="directions-title">
             <div class="section-heading">
                 <p class="section-kicker">Основные технологии</p>
@@ -367,7 +474,7 @@
                 <ul class="footer-list">
                     <li><a href="equipment.html">Оборудование</a></li>
                     <li><a href="services.html">Услуги</a></li>
-                    <li><a href="portfolio.html">Проекты</a></li>
+                    <li><a href="portfolio.html">Проекты и фото</a></li>
                     <li><a href="about.html">О компании</a></li>
                 </ul>
             </div>
@@ -375,7 +482,6 @@
                 <p class="footer-col-title">Информация</p>
                 <ul class="footer-list">
                     <li><a href="docs.html">Документация</a></li>
-                    <li><a href="reviews.html">Отзывы</a></li>
                     <li><a href="contact.html">Контакты</a></li>
                     <li><a href="policy.html">Политика ПДн</a></li>
                 </ul>
@@ -424,6 +530,6 @@
         </div>
     </div>
 
-    <script src="js/site-ui.js?v=4" defer></script>
+    <script src="js/site-ui.js?v=5" defer></script>
 </body>
 </html>

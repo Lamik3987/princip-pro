@@ -13,8 +13,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/home.css?v=4">
-    <link rel="stylesheet" href="../css/site-theme.css?v=4">
+    <link rel="stylesheet" href="../css/home.css?v=5">
+    <link rel="stylesheet" href="../css/site-theme.css?v=5">
 </head>
 <body class="page-product">
     <a class="skip-link" href="#main-content">Перейти к содержимому</a>
@@ -28,14 +28,14 @@
             <a href="../index.html">Главная</a>
             <a href="../equipment.html" aria-current="page">Оборудование</a>
             <a href="../services.html">Услуги</a>
-            <a href="../portfolio.html">Проекты</a>
+            <a href="../portfolio.html">Проекты и фото</a>
             <a href="../about.html">Компания</a>
             <a class="site-nav-cta" href="../contact.html"><span>Обсудить проект</span><span aria-hidden="true">↗</span></a>
         </nav>
         <a class="header-contact" href="../contact.html"><span>Обсудить проект</span><span aria-hidden="true">↗</span></a>
     </header>
 
-    <main id="main-content">
+    <main id="main-content" data-lightbox-scope>
         <section class="product-hero">
             <div class="product-hero__copy">
                 <div class="breadcrumbs">
@@ -86,12 +86,20 @@
         </section>
 
         <section class="product-gallery" aria-label="Реализованные образцы">
-            <p class="section-kicker">Фото с производства и объектов</p>
-            <h2>Примеры исполнения</h2>
+            <div class="product-gallery__head">
+                <div>
+                    <p class="section-kicker">Фото с производства и объектов</p>
+                    <h2>Примеры исполнения</h2>
+                </div>
+                <p class="product-gallery__hint">Нажмите на фото, чтобы приблизить и полистать галерею</p>
+            </div>
             <div class="gallery-grid">
-                    <figure><img src="../images/equipment/real/modular-1.webp" alt="Блок-контейнерная станция водоподготовки — общий вид" width="1280" height="720" loading="lazy" decoding="async"></figure>
-                    <figure><img src="../images/equipment/real/modular-2.webp" alt="Узлы фильтрации и трубопроводная обвязка внутри модуля" width="1800" height="831" loading="lazy" decoding="async"></figure>
-                    <figure><img src="../images/equipment/real/modular-3.webp" alt="Модульная установка обеззараживания и автоматики" width="1800" height="1352" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../images/equipment/real/modular-1.webp" alt="Блок-контейнерная станция водоподготовки — общий вид" width="1280" height="720" loading="lazy" decoding="async"><figcaption>Блок-контейнерная станция водоподготовки — общий вид</figcaption></figure>
+                    <figure><img src="../images/equipment/real/modular-2.webp" alt="Узлы фильтрации и трубопроводная обвязка внутри модуля" width="1800" height="831" loading="lazy" decoding="async"><figcaption>Узлы фильтрации и трубопроводная обвязка внутри модуля</figcaption></figure>
+                    <figure><img src="../images/equipment/real/modular-3.webp" alt="Модульная установка обеззараживания и автоматики" width="1800" height="1352" loading="lazy" decoding="async"><figcaption>Модульная установка обеззараживания и автоматики</figcaption></figure>
+                    <figure><img src="../images/gallery/modular-exterior-1.webp" alt="Утеплённый блок-контейнер водоочистки полной заводской готовности" width="1600" height="738" loading="lazy" decoding="async"><figcaption>Утеплённый блок-контейнер водоочистки полной заводской готовности</figcaption></figure>
+                    <figure><img src="../images/gallery/modular-interior-2.webp" alt="Внутреннее размещение фильтров, насосов и щита АСУ ТП в модуле" width="1600" height="900" loading="lazy" decoding="async"><figcaption>Внутреннее размещение фильтров, насосов и щита АСУ ТП в модуле</figcaption></figure>
+                    <figure><img src="../images/gallery/modular-site-3.webp" alt="Смонтированная блочно-модульная станция на площадке заказчика" width="1600" height="1201" loading="lazy" decoding="async"><figcaption>Смонтированная блочно-модульная станция на площадке заказчика</figcaption></figure>
             </div>
         </section>
         <section class="product-section related">
@@ -132,7 +140,7 @@
                 <ul class="footer-list">
                     <li><a href="../equipment.html">Оборудование</a></li>
                     <li><a href="../services.html">Услуги</a></li>
-                    <li><a href="../portfolio.html">Проекты</a></li>
+                    <li><a href="../portfolio.html">Проекты и фото</a></li>
                     <li><a href="../about.html">О компании</a></li>
                 </ul>
             </div>
@@ -140,7 +148,6 @@
                 <p class="footer-col-title">Информация</p>
                 <ul class="footer-list">
                     <li><a href="../docs.html">Документация</a></li>
-                    <li><a href="../reviews.html">Отзывы</a></li>
                     <li><a href="../contact.html">Контакты</a></li>
                     <li><a href="../policy.html">Политика ПДн</a></li>
                 </ul>
@@ -161,6 +168,6 @@
         </div>
     </footer>
 
-    <script src="../js/site-ui.js?v=4" defer></script>
+    <script src="../js/site-ui.js?v=5" defer></script>
 </body>
 </html>

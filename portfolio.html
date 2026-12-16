@@ -3,18 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Реализованные проекты — Принцип‑Про</title>
-    <meta name="description" content="Реализованные проекты компании «Принцип‑Про». Портфолио выполненных объектов по водоочистке и электролизу.">
+    <title>Проекты и фото — Принцип‑Про</title>
+    <meta name="description" content="Реализованные проекты и фотогалерея оборудования компании «Принцип‑Про»: станции водоподготовки, электролиз, УФ‑стерилизация и АСУ ТП.">
     <meta name="theme-color" content="#e8f5fe">
-    <meta property="og:title" content="Реализованные проекты — Принцип‑Про">
-    <meta property="og:description" content="Более 500 успешно запущенных объектов водоподготовки и обеззараживания воды по всей России.">
+    <meta property="og:title" content="Проекты и фото — Принцип‑Про">
+    <meta property="og:description" content="Фотографии оборудования, узлов сборки и реализованных объектов водоподготовки и обеззараживания воды.">
     <meta property="og:type" content="website">
     <link rel="icon" type="image/png" href="images/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/home.css?v=4">
-    <link rel="stylesheet" href="css/site-theme.css?v=4">
+    <link rel="stylesheet" href="css/home.css?v=5">
+    <link rel="stylesheet" href="css/site-theme.css?v=5">
 </head>
 <body class="page-portfolio">
     <a class="skip-link" href="#main-content">Перейти к содержимому</a>
@@ -28,7 +28,7 @@
             <a href="index.html">Главная</a>
             <a href="equipment.html">Оборудование</a>
             <a href="services.html">Услуги</a>
-            <a href="portfolio.html">Проекты</a>
+            <a href="portfolio.html">Проекты и фото</a>
             <a href="about.html">Компания</a>
             <a class="site-nav-cta" href="contact.html"><span>Обсудить проект</span><span aria-hidden="true">↗</span></a>
         </nav>
@@ -39,99 +39,531 @@
         <section class="page-header">
             <div class="container">
                 <div class="breadcrumbs">
-                    <a href="index.html">Главная</a> <span aria-hidden="true">/</span> <span>Проекты</span>
+                    <a href="index.html">Главная</a> <span aria-hidden="true">/</span> <span>Проекты и фото</span>
                 </div>
-                <h1>Реализованные проекты</h1>
-                <p>Примеры промышленных, коммунальных и коммерческих объектов, на которых работает наше оборудование.</p>
+                <h1>Реализованные проекты и фото</h1>
+                <p>Фотографии производственных сборок, шкафов автоматики и смонтированных станций. Нажмите на любой снимок, чтобы увеличить его, полистать галерею или перейти к характеристикам установки.</p>
             </div>
         </section>
 
-        <section class="section">
+        <section class="section" data-portfolio-filter-root data-lightbox-scope>
             <div class="container">
-                <h2 class="section-title">Ключевые объекты</h2>
-                <p class="section-subtitle">Более 500 успешно запущенных объектов водоподготовки и обеззараживания по всей России.</p>
+                <h2 class="section-title">Галерея объектов и оборудования</h2>
+                <p class="section-subtitle">Более 500 успешно запущенных промышленных и муниципальных систем водоочистки и обеззараживания по всей России.</p>
+
+                <div class="portfolio-toolbar">
+                    <div class="portfolio-filters" role="group" aria-label="Фильтр проектов и фотографий по направлению">
+                        <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">Все фото и проекты</button>
+                        <button type="button" class="filter-btn" data-filter="water" aria-pressed="false">Водоподготовка</button>
+                        <button type="button" class="filter-btn" data-filter="electrolysis" aria-pressed="false">Электролиз</button>
+                        <button type="button" class="filter-btn" data-filter="uv" aria-pressed="false">УФ и биомодули</button>
+                        <button type="button" class="filter-btn" data-filter="automation" aria-pressed="false">АСУ ТП и КИП</button>
+                        <button type="button" class="filter-btn" data-filter="montage" aria-pressed="false">Монтаж и сервис</button>
+                    </div>
+                    <div class="filter-count" data-filter-count aria-live="polite">Показано: 36</div>
+                </div>
 
                 <div class="projects-grid">
-                    <article class="project-item">
+                    <article class="project-item" data-category="water">
                         <div class="project-image-placeholder">
-                            <img src="images/equipment/ultrafiltration.jpg" alt="Водоподготовка для молокозавода" width="1600" height="1201" loading="lazy">
+                            <img src="images/equipment/ultrafiltration.jpg" alt="Ультрафильтрационная установка для молокозавода" width="1600" height="1201" loading="lazy">
                         </div>
                         <div class="project-info">
                             <h3>Водоподготовка для молокозавода</h3>
-                            <p>Московская обл., производительность 50 м³/ч</p>
+                            <p>Московская обл., ультрафильтрационная установка 50 м³/ч (очистка до 0,01 мкм).</p>
                             <div class="project-actions">
                                 <span class="project-tag">Ультрафильтрация</span>
-                                <a href="equipment/ultrafiltration.html" class="btn btn-sm btn-outline">Решение <span aria-hidden="true">↗</span></a>
+                                <a href="equipment/ultrafiltration.html" class="btn btn-sm btn-outline">Подробнее <span aria-hidden="true">↗</span></a>
                             </div>
                         </div>
                     </article>
 
-                    <article class="project-item">
+                    <article class="project-item" data-category="water">
                         <div class="project-image-placeholder">
-                            <img src="images/equipment/water-softener.webp" alt="Очистка воды для котельной" width="1280" height="961" loading="lazy">
+                            <img src="images/gallery/water-columns-1.webp" alt="Станция водоподготовки с напорными колоннами" width="1600" height="1200" loading="lazy">
                         </div>
                         <div class="project-info">
-                            <h3>Очистка воды для котельной</h3>
-                            <p>Краснодарский край, система умягчения</p>
+                            <h3>Напорные фильтрующие колонны</h3>
+                            <p>Станция обезжелезивания и аэрации на корпусах FRP с трубной обвязкой НПВХ и коллектором КИП.</p>
                             <div class="project-actions">
-                                <span class="project-tag">Умягчение</span>
-                                <a href="equipment/water-softener.html" class="btn btn-sm btn-outline">Решение <span aria-hidden="true">↗</span></a>
+                                <span class="project-tag">Водоподготовка</span>
+                                <a href="equipment/iron-removal.html" class="btn btn-sm btn-outline">Подробнее <span aria-hidden="true">↗</span></a>
                             </div>
                         </div>
                     </article>
 
-                    <article class="project-item">
+                    <article class="project-item" data-category="water montage">
                         <div class="project-image-placeholder">
-                            <img src="images/equipment/modular-station.webp" alt="Блочно-модульная станция" width="1280" height="960" loading="lazy">
+                            <img src="images/gallery/modular-exterior-1.webp" alt="Блочно-модульная станция водоподготовки в утеплённом контейнере" width="1600" height="738" loading="lazy">
                         </div>
                         <div class="project-info">
-                            <h3>Блочно‑модульная станция</h3>
-                            <p>Ростовская обл., водоснабжение посёлка</p>
+                            <h3>Блочно‑модульная станция водоподготовки</h3>
+                            <p>Утеплённый контейнер полной заводской готовности для автономного водоснабжения объекта.</p>
                             <div class="project-actions">
-                                <span class="project-tag">Контейнерный блок</span>
-                                <a href="equipment/modular-water-treatment.html" class="btn btn-sm btn-outline">Решение <span aria-hidden="true">↗</span></a>
+                                <span class="project-tag">Блочно‑модульная</span>
+                                <a href="equipment/modular-water-treatment.html" class="btn btn-sm btn-outline">Подробнее <span aria-hidden="true">↗</span></a>
                             </div>
                         </div>
                     </article>
 
-                    <article class="project-item">
+                    <article class="project-item" data-category="electrolysis">
                         <div class="project-image-placeholder">
-                            <img src="images/equipment/direct-electrolysis.webp" alt="Электролизная установка" width="1280" height="949" loading="lazy">
+                            <img src="images/gallery/membrane-elsol-1.webp" alt="Установка мембранного электролиза ЭЛСОЛ" width="1600" height="1134" loading="lazy">
                         </div>
                         <div class="project-info">
-                            <h3>Электролизная установка</h3>
-                            <p>Волгоградская обл., обеззараживание воды</p>
+                            <h3>Установка мембранного электролиза «ЭЛСОЛ»</h3>
+                            <p>Серийный электролизный комплекс получения гипохлорита натрия из поваренной соли.</p>
                             <div class="project-actions">
                                 <span class="project-tag">Электролиз</span>
-                                <a href="equipment/direct-electrolysis.html" class="btn btn-sm btn-outline">Решение <span aria-hidden="true">↗</span></a>
+                                <a href="equipment/membrane-electrolysis.html" class="btn btn-sm btn-outline">Подробнее <span aria-hidden="true">↗</span></a>
                             </div>
                         </div>
                     </article>
 
-                    <article class="project-item">
+                    <article class="project-item" data-category="electrolysis montage">
+                        <div class="project-image-placeholder">
+                            <img src="images/gallery/direct-station-4.webp" alt="Смонтированная линия прямого электролиза" width="1600" height="1201" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>Цеховой монтаж прямого электролиза</h3>
+                            <p>Волгоградская обл., безреагентное обеззараживание воды с расходомерами и солерастворителем.</p>
+                            <div class="project-actions">
+                                <span class="project-tag">Прямой электролиз</span>
+                                <a href="equipment/direct-electrolysis.html" class="btn btn-sm btn-outline">Подробнее <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-item" data-category="automation">
+                        <div class="project-image-placeholder">
+                            <img src="images/gallery/asutp-inside-1.webp" alt="Сборка шкафа управления АСУ ТП на ПЛК" width="1200" height="1600" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>Внутренний монтаж шкафа АСУ ТП</h3>
+                            <p>Компоновка ПЛК, модулей ввода‑вывода и клеммной коммутации по стандарту промавтоматизации.</p>
+                            <div class="project-actions">
+                                <span class="project-tag">АСУ ТП</span>
+                                <a href="equipment/control-cabinet.html" class="btn btn-sm btn-outline">Подробнее <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-item" data-category="water">
+                        <div class="project-image-placeholder">
+                            <img src="images/gallery/softener-cascade-2.webp" alt="Каскад промышленного умягчения воды" width="1600" height="1201" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>Каскад непрерывного умягчения</h3>
+                            <p>Краснодарский край, многоколонный комплекс умягчения воды для промышленной котельной.</p>
+                            <div class="project-actions">
+                                <span class="project-tag">Умягчение</span>
+                                <a href="equipment/water-softener.html" class="btn btn-sm btn-outline">Подробнее <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-item" data-category="water montage">
+                        <div class="project-image-placeholder">
+                            <img src="images/gallery/uf-piping-1.webp" alt="Трубная обвязка ультрафильтрационной станции" width="1600" height="1200" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>Обвязка узла ультрафильтрации</h3>
+                            <p>Запорная и дисковая поворотная арматура с электроприводами и дренажным коллектором НПВХ.</p>
+                            <div class="project-actions">
+                                <span class="project-tag">Ультрафильтрация</span>
+                                <a href="equipment/ultrafiltration.html" class="btn btn-sm btn-outline">Подробнее <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-item" data-category="uv water">
+                        <div class="project-image-placeholder">
+                            <img src="images/equipment/uv-industrial.webp" alt="Промышленный УФ-стерилизатор из нержавеющей стали" width="1280" height="940" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>Промышленный УФ‑стерилизатор</h3>
+                            <p>Камеры обеззараживания из стали AISI 316L с датчиками интенсивности излучения и блоками ЭПРА.</p>
+                            <div class="project-actions">
+                                <span class="project-tag">УФ‑обеззараживание</span>
+                                <a href="equipment/industrial-uv.html" class="btn btn-sm btn-outline">Подробнее <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-item" data-category="uv water">
+                        <div class="project-image-placeholder">
+                            <img src="images/gallery/bio-module-1.webp" alt="Биореакторный модуль и узел тонкого обеззараживания" width="1600" height="1200" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>Модуль доочистки и УФ‑контура</h3>
+                            <p>Комплексная финишная очистка и ультрафиолетовое обеззараживание в единой рамной сборке.</p>
+                            <div class="project-actions">
+                                <span class="project-tag">УФ и доочистка</span>
+                                <a href="equipment/industrial-uv.html" class="btn btn-sm btn-outline">Подробнее <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-item" data-category="electrolysis water">
+                        <div class="project-image-placeholder">
+                            <img src="images/gallery/electrocoag-dual-1.webp" alt="Сдвоенный промышленный электрокоагулятор" width="1485" height="1600" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>Сдвоенный электрокоагулятор стоков</h3>
+                            <p>Установка безреагентного осаждения эмульсий, СПАВ и тяжёлых металлов на производстве.</p>
+                            <div class="project-actions">
+                                <span class="project-tag">Электрокоагуляция</span>
+                                <a href="equipment/electrocoagulator.html" class="btn btn-sm btn-outline">Подробнее <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-item" data-category="water montage">
+                        <div class="project-image-placeholder">
+                            <img src="images/gallery/water-piping-2.webp" alt="Трубопроводная обвязка станции водоподготовки" width="1600" height="1200" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>Коллекторная обвязка фильтров НПВХ</h3>
+                            <p>Распределительная гребёнка исходной, очищенной и промывной воды на промышленном узле.</p>
+                            <div class="project-actions">
+                                <span class="project-tag">Водоподготовка</span>
+                                <a href="equipment/iron-removal.html" class="btn btn-sm btn-outline">Подробнее <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-item" data-category="water">
+                        <div class="project-image-placeholder">
+                            <img src="images/gallery/water-valves-3.webp" alt="Запорно-регулирующая арматура на напорной линии" width="1600" height="1200" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>Запорная арматура напорного узла</h3>
+                            <p>Коррозионностойкие дисковые затворы и обратные клапаны для непрерывной промышленной работы.</p>
+                            <div class="project-actions">
+                                <span class="project-tag">Арматура</span>
+                                <a href="equipment/pipe-fittings.html" class="btn btn-sm btn-outline">Подробнее <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-item" data-category="water automation">
+                        <div class="project-image-placeholder">
+                            <img src="images/gallery/water-kip-4.webp" alt="Узел КИП на фильтрационной линии" width="1600" height="1116" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>Измерительный узел КИП на линии</h3>
+                            <p>Контроль перепада давления, мгновенного расхода и давления промывки на фильтроцикле.</p>
+                            <div class="project-actions">
+                                <span class="project-tag">КИП и автоматика</span>
+                                <a href="equipment/instrumentation.html" class="btn btn-sm btn-outline">Подробнее <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-item" data-category="water">
+                        <div class="project-image-placeholder">
+                            <img src="images/gallery/water-line-5.webp" alt="Панорама линии промышленной водоподготовки" width="1600" height="837" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>Линия промышленной водоочистки</h3>
+                            <p>Последовательные ступени механической фильтрации, обезжелезивания и угольной сорбции.</p>
+                            <div class="project-actions">
+                                <span class="project-tag">Станция водоподготовки</span>
+                                <a href="equipment/iron-removal.html" class="btn btn-sm btn-outline">Подробнее <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-item" data-category="water">
+                        <div class="project-image-placeholder">
+                            <img src="images/gallery/softener-duplex-1.webp" alt="Дуплексная установка умягчения воды" width="1600" height="1201" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>Дуплексная система умягчения</h3>
+                            <p>Непрерывная подача мягкой воды за счёт попеременной регенерации двух ионообменных колонн.</p>
+                            <div class="project-actions">
+                                <span class="project-tag">Умягчение</span>
+                                <a href="equipment/water-softener.html" class="btn btn-sm btn-outline">Подробнее <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-item" data-category="water automation">
+                        <div class="project-image-placeholder">
+                            <img src="images/gallery/modular-interior-2.webp" alt="Внутреннее оснащение блочно-модульной станции" width="1600" height="900" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>Интерьер блок‑модульной станции</h3>
+                            <p>Собранное внутри контейнера оборудование водоочистки, отопления, вентиляции и щит АСУ ТП.</p>
+                            <div class="project-actions">
+                                <span class="project-tag">Блочно‑модульная</span>
+                                <a href="equipment/modular-water-treatment.html" class="btn btn-sm btn-outline">Подробнее <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-item" data-category="water montage">
+                        <div class="project-image-placeholder">
+                            <img src="images/gallery/modular-site-3.webp" alt="Установка модульной станции на объекте" width="1600" height="1201" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>Пуск модульной станции на площадке</h3>
+                            <p>Обвязка контейнерного блока на подготовленном фундаменте и ввод инженерных магистралей.</p>
+                            <div class="project-actions">
+                                <span class="project-tag">Монтаж под ключ</span>
+                                <a href="equipment/modular-water-treatment.html" class="btn btn-sm btn-outline">Подробнее <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-item" data-category="water montage">
+                        <div class="project-image-placeholder">
+                            <img src="images/gallery/modular-delivery-4.webp" alt="Погрузка блочно-модульной станции перед отправкой" width="1600" height="1200" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>Отгрузка модуля с производства</h3>
+                            <p>Заводские приёмо-сдаточные испытания и погрузка комплектного водоочистного контейнера.</p>
+                            <div class="project-actions">
+                                <span class="project-tag">Логистика и ПНР</span>
+                                <a href="equipment/modular-water-treatment.html" class="btn btn-sm btn-outline">Подробнее <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-item" data-category="electrolysis">
+                        <div class="project-image-placeholder">
+                            <img src="images/gallery/direct-rack-1.webp" alt="Рама установки прямого электролиза" width="1600" height="900" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>Блок прямого электролиза на раме</h3>
+                            <p>Модульное исполнение с циркуляционным контуром, датчиком протока и выпрямительным блоком.</p>
+                            <div class="project-actions">
+                                <span class="project-tag">Прямой электролиз</span>
+                                <a href="equipment/direct-electrolysis.html" class="btn btn-sm btn-outline">Подробнее <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-item" data-category="electrolysis">
+                        <div class="project-image-placeholder">
+                            <img src="images/gallery/direct-chamber-2.webp" alt="Электролизная ячейка в разборном корпусе" width="1600" height="1186" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>Электролизная ячейка ОРТА</h3>
+                            <p>Коррозионностойкий корпус с титановыми электродами со специальным оксидным покрытием.</p>
+                            <div class="project-actions">
+                                <span class="project-tag">Прямой электролиз</span>
+                                <a href="equipment/direct-electrolysis.html" class="btn btn-sm btn-outline">Подробнее <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-item" data-category="electrolysis">
+                        <div class="project-image-placeholder">
+                            <img src="images/gallery/direct-wall-3.webp" alt="Настенный компактный электролизёр" width="1600" height="900" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>Компактный электролизёр на раме</h3>
+                            <p>Решение для малых водозаборов, локальных резервуаров чистой воды и бассейновых контуров.</p>
+                            <div class="project-actions">
+                                <span class="project-tag">Электролиз</span>
+                                <a href="equipment/direct-electrolysis.html" class="btn btn-sm btn-outline">Подробнее <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-item" data-category="electrolysis">
+                        <div class="project-image-placeholder">
+                            <img src="images/gallery/membrane-frame-2.webp" alt="Рамная установка мембранного электролиза" width="1600" height="1201" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>Рама мембранного электролиза</h3>
+                            <p>Узел подготовки солевого раствора, ионообменная камера и сепарация газообразных продуктов.</p>
+                            <div class="project-actions">
+                                <span class="project-tag">Мембранный электролиз</span>
+                                <a href="equipment/membrane-electrolysis.html" class="btn btn-sm btn-outline">Подробнее <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-item" data-category="electrolysis montage">
+                        <div class="project-image-placeholder">
+                            <img src="images/gallery/membrane-room-3.webp" alt="Помещение станции мембранного электролиза" width="1600" height="720" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>Помещение электролизного узла</h3>
+                            <p>Размещение оборудования, солевых баков, вытяжной вентиляции и магистралей дозирования на объекте.</p>
+                            <div class="project-actions">
+                                <span class="project-tag">Электролиз и монтаж</span>
+                                <a href="equipment/membrane-electrolysis.html" class="btn btn-sm btn-outline">Подробнее <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-item" data-category="electrolysis automation">
+                        <div class="project-image-placeholder">
+                            <img src="images/gallery/membrane-panel-4.webp" alt="Щит автоматизации установки мембранного электролиза" width="1600" height="1116" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>Щит управления мембранным электролизом</h3>
+                            <p>Регулирование токовой нагрузки, контроль уровня рассола и аварийная блокировка утечек.</p>
+                            <div class="project-actions">
+                                <span class="project-tag">АСУ ТП электролиза</span>
+                                <a href="equipment/membrane-electrolysis.html" class="btn btn-sm btn-outline">Подробнее <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-item" data-category="electrolysis">
+                        <div class="project-image-placeholder">
+                            <img src="images/gallery/membrane-complex-5.webp" alt="Многосекционный комплекс мембранного электролиза" width="1600" height="738" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>Комплекс высокой производительности</h3>
+                            <p>Каскад мембранных электролизёров для крупных водоканалов и муниципальных водозаборов.</p>
+                            <div class="project-actions">
+                                <span class="project-tag">Мембранный электролиз</span>
+                                <a href="equipment/membrane-electrolysis.html" class="btn btn-sm btn-outline">Подробнее <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-item" data-category="electrolysis water">
+                        <div class="project-image-placeholder">
+                            <img src="images/gallery/electrocoag-wall-2.webp" alt="Электрокоагулятор стоков в цеховом исполнении" width="1600" height="1334" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>Электрокоагулятор на раме заказчика</h3>
+                            <p>Компактный реакторный модуль для очистки промышленных стоков автопарков и гальваники.</p>
+                            <div class="project-actions">
+                                <span class="project-tag">Электрокоагулятор</span>
+                                <a href="equipment/electrocoagulator.html" class="btn btn-sm btn-outline">Подробнее <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-item" data-category="electrolysis">
+                        <div class="project-image-placeholder">
+                            <img src="images/gallery/electrocoag-shop-3.webp" alt="Проверка электрокоагулятора на сборочном участке" width="1600" height="1200" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>Цеховая проверка электрокоагулятора</h3>
+                            <p>Стендовые гидравлические и электрические испытания электродной сборки перед отгрузкой.</p>
+                            <div class="project-actions">
+                                <span class="project-tag">Электрокоагулятор</span>
+                                <a href="equipment/electrocoagulator.html" class="btn btn-sm btn-outline">Подробнее <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-item" data-category="automation">
+                        <div class="project-image-placeholder">
+                            <img src="images/gallery/asutp-door-2.webp" alt="Дверца шкафа управления с сенсорной панелью HMI" width="1200" height="1600" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>Лицевая панель с HMI и светосигнализацией</h3>
+                            <p>Удобное локальное управление насосными группами, режимами промывки и аварийной индикацией.</p>
+                            <div class="project-actions">
+                                <span class="project-tag">Панель оператора</span>
+                                <a href="equipment/operator-panel.html" class="btn btn-sm btn-outline">Подробнее <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-item" data-category="automation">
+                        <div class="project-image-placeholder">
+                            <img src="images/gallery/asutp-hmi-3.webp" alt="Автоматизированная система диспетчеризации и удалённого мониторинга" width="1600" height="1200" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>Удалённая диспетчеризация SCADA</h3>
+                            <p>Контроль расходов, давления, уровней в ёмкостях и телеметрия с оповещениями инженеров.</p>
+                            <div class="project-actions">
+                                <span class="project-tag">Диспетчеризация</span>
+                                <a href="equipment/remote-monitoring.html" class="btn btn-sm btn-outline">Подробнее <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-item" data-category="automation water">
+                        <div class="project-image-placeholder">
+                            <img src="images/gallery/parts-kip-1.webp" alt="Комплект датчиков КИП, расходомеров и манометров" width="1600" height="1200" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>Контрольно-измерительные приборы</h3>
+                            <p>Электромагнитные расходомеры, датчики pH/ОВП/свободного хлора и преобразователи давления.</p>
+                            <div class="project-actions">
+                                <span class="project-tag">КИП</span>
+                                <a href="equipment/instrumentation.html" class="btn btn-sm btn-outline">Подробнее <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-item" data-category="water automation">
+                        <div class="project-image-placeholder">
+                            <img src="images/gallery/parts-pumps-1.webp" alt="Дозирующие и центробежные насосные агрегаты" width="1600" height="1200" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>Насосные и дозирующие узлы</h3>
+                            <p>Комплектация станций мембранными насосами‑дозаторами и многоступенчатыми насосами подачи.</p>
+                            <div class="project-actions">
+                                <span class="project-tag">Насосное оборудование</span>
+                                <a href="equipment/pumps.html" class="btn btn-sm btn-outline">Подробнее <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-item" data-category="montage">
+                        <div class="project-image-placeholder">
+                            <img src="images/gallery/montage-weld-1.webp" alt="Сварка и монтаж трубопроводов из нержавеющей стали" width="1600" height="900" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>Сварочный монтаж из нержавеющей стали</h3>
+                            <p>Трубопроводные узлы высокого давления с аргоновой сваркой и контролем герметичности.</p>
+                            <div class="project-actions">
+                                <span class="project-tag">Монтажные работы</span>
+                                <a href="services.html#montazh" class="btn btn-sm btn-outline">Подробнее <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-item" data-category="montage water">
+                        <div class="project-image-placeholder">
+                            <img src="images/gallery/montage-flange-2.webp" alt="Фланцевые соединения и затворы на трубной линии" width="1600" height="900" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>Фланцевые сборки на объекте</h3>
+                            <p>Монтаж затворов, вибровставок и манометрических сборок на магистральных участках.</p>
+                            <div class="project-actions">
+                                <span class="project-tag">Арматура и монтаж</span>
+                                <a href="equipment/pipe-fittings.html" class="btn btn-sm btn-outline">Подробнее <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-item" data-category="water">
                         <div class="project-image-placeholder">
                             <img src="images/equipment/cottage-filtration.webp" alt="Водоочистка коттеджного посёлка" width="1280" height="961" loading="lazy">
                         </div>
                         <div class="project-info">
                             <h3>Водоочистка коттеджного посёлка</h3>
-                            <p>Ленинградская обл., 120 домов</p>
+                            <p>Ленинградская обл., 120 домов — станция обезжелезивания и умягчения для ВЗУ посёлка.</p>
                             <div class="project-actions">
                                 <span class="project-tag">Станция водоподготовки</span>
-                                <a href="equipment/iron-removal.html" class="btn btn-sm btn-outline">Решение <span aria-hidden="true">↗</span></a>
+                                <a href="equipment/iron-removal.html" class="btn btn-sm btn-outline">Подробнее <span aria-hidden="true">↗</span></a>
                             </div>
                         </div>
                     </article>
 
-                    <article class="project-item">
+                    <article class="project-item" data-category="automation water">
                         <div class="project-image-placeholder">
-                            <img src="images/equipment/company-plant.webp" alt="Промышленная станция" width="1280" height="961" loading="lazy">
+                            <img src="images/equipment/company-plant.webp" alt="Промышленная станция для пищевого производства" width="1280" height="961" loading="lazy">
                         </div>
                         <div class="project-info">
-                            <h3>Промышленная станция</h3>
-                            <p>Самарская обл., пищевое производство</p>
+                            <h3>Промышленная станция пищевого завода</h3>
+                            <p>Самарская обл., многоступенчатая линия водоподготовки с диспетчеризацией АСУ ТП.</p>
                             <div class="project-actions">
                                 <span class="project-tag">АСУ ТП и водоподготовка</span>
-                                <a href="equipment/control-cabinet.html" class="btn btn-sm btn-outline">Решение <span aria-hidden="true">↗</span></a>
+                                <a href="equipment/control-cabinet.html" class="btn btn-sm btn-outline">Подробнее <span aria-hidden="true">↗</span></a>
                             </div>
                         </div>
                     </article>
@@ -144,8 +576,8 @@
                 <div class="cta-wrapper">
                     <div class="cta-content">
                         <p class="section-kicker">Новый проект</p>
-                        <h2 id="portfolio-cta-title">Хотите увидеть релевантные кейсы?</h2>
-                        <p>Покажем похожие решения и обсудим, как адаптировать опыт наших проектов под ваш объект.</p>
+                        <h2 id="portfolio-cta-title">Хотите подобрать аналогичное решение?</h2>
+                        <p>Передайте анализ исходной воды или ТЗ — инженер подберёт технологическую схему и подготовит коммерческое предложение.</p>
                     </div>
                     <div class="cta-aside">
                         <a class="btn btn-primary cta-link" href="contact.html">Обсудить проект <span aria-hidden="true">↗</span></a>
@@ -167,7 +599,7 @@
                 <ul class="footer-list">
                     <li><a href="equipment.html">Оборудование</a></li>
                     <li><a href="services.html">Услуги</a></li>
-                    <li><a href="portfolio.html">Проекты</a></li>
+                    <li><a href="portfolio.html">Проекты и фото</a></li>
                     <li><a href="about.html">О компании</a></li>
                 </ul>
             </div>
@@ -175,7 +607,6 @@
                 <p class="footer-col-title">Информация</p>
                 <ul class="footer-list">
                     <li><a href="docs.html">Документация</a></li>
-                    <li><a href="reviews.html">Отзывы</a></li>
                     <li><a href="contact.html">Контакты</a></li>
                     <li><a href="policy.html">Политика ПДн</a></li>
                 </ul>
@@ -196,6 +627,6 @@
         </div>
     </footer>
 
-    <script src="js/site-ui.js?v=4" defer></script>
+    <script src="js/site-ui.js?v=5" defer></script>
 </body>
 </html>

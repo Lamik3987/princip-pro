@@ -533,6 +533,397 @@
         }
     }
 
+    class PortfolioFilter {
+        constructor(root) {
+            this.root = root;
+            this.buttons = root ? Array.from(root.querySelectorAll('[data-filter]')) : [];
+            this.items = root ? Array.from(root.querySelectorAll('[data-category]')) : [];
+            this.countEl = root?.querySelector('[data-filter-count]') || null;
+        }
+
+        init() {
+            if (!this.root || this.buttons.length === 0 || this.items.length === 0) return;
+            this.buttons.forEach(btn => {
+                btn.addEventListener('click', () => this.apply(btn.dataset.filter || 'all'));
+            });
+            const initial = new URLSearchParams(window.location.search).get('category') || 'all';
+            const hasInitial = this.buttons.some(b => b.dataset.filter === initial);
+            this.apply(hasInitial ? initial : 'all');
+        }
+
+        apply(filter) {
+            this.buttons.forEach(btn => {
+                const active = (btn.dataset.filter || 'all') === filter;
+                btn.classList.toggle('is-active', active);
+                btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+            });
+            let visible = 0;
+            this.items.forEach(item => {
+                const cats = (item.dataset.category || '').split(/\s+/);
+                const match = filter === 'all' || cats.includes(filter);
+                item.hidden = !match;
+                if (match) visible++;
+            });
+            if (this.countEl) {
+                this.countEl.textContent = `Показано: ${visible}`;
+            }
+        }
+    }
+
+    class PhotoLightbox {
+        constructor({ scrollLock }) {
+            this.scrollLock = scrollLock;
+            this.items = [];
+            this.index = 0;
+            this.zoom = 1;
+            this.panX = 0;
+            this.panY = 0;
+            this.dragging = false;
+            this.dragMoved = false;
+            this.startX = 0;
+            this.startY = 0;
+            this.touchStartX = 0;
+            this.lastFocused = null;
+            this.root = null;
+            this.handleKeydown = this.handleKeydown.bind(this);
+        }
+
+        init() {
+            const selectors = [
+                '.home-equipment-media img',
+                '.home-project-media img',
+                '.equipment-card-image img',
+                '.project-image-placeholder img',
+                '.product-hero__media img',
+                '.gallery-grid img',
+                '.service-image-placeholder img'
+            ].join(', ');
+
+            const imgs = Array.from(document.querySelectorAll(selectors));
+            if (imgs.length === 0) return;
+
+            this.buildDOM();
+
+            imgs.forEach(img => {
+                const host = img.parentElement;
+                if (!host) return;
+                host.classList.add('zoomable-media');
+                if (!host.querySelector('.zoom-badge')) {
+                    const badge = document.createElement('span');
+                    badge.className = 'zoom-badge';
+                    badge.setAttribute('aria-hidden', 'true');
+                    badge.innerHTML = '<svg viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5M8.5 6v5M6 8.5h5"/></svg>';
+                    host.appendChild(badge);
+                }
+                img.tabIndex = 0;
+                img.setAttribute('role', 'button');
+                img.setAttribute('aria-label', `Открыть фото в полном размере: ${img.alt || 'оборудование'}`);
+
+                const openThis = () => this.openForImage(img);
+                img.addEventListener('click', openThis);
+                img.addEventListener('keydown', e => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openThis();
+                    }
+                });
+            });
+        }
+
+        extractItem(img) {
+            const card = img.closest('article, figure, .service-section, .about-grid, .product-hero');
+            const titleEl = card?.querySelector('h3, h2, h1') || document.querySelector('h1');
+            const descEl = card?.querySelector('.project-info p, .home-equipment-body p, .equipment-card-body p, .service-info > p, .product-hero__copy > p');
+            const linkEl = card?.querySelector('a.btn, a.home-equipment-btn, a.home-project-link');
+            const captionText = img.closest('figure')?.querySelector('figcaption')?.textContent?.trim();
+
+            return {
+                img,
+                src: img.currentSrc || img.getAttribute('src') || '',
+                alt: img.alt || '',
+                title: img.dataset.lightboxTitle || titleEl?.textContent?.trim() || img.alt || 'Принцип‑Про',
+                desc: img.dataset.lightboxDesc || captionText || descEl?.textContent?.trim() || img.alt || '',
+                href: img.dataset.lightboxHref || linkEl?.getAttribute('href') || ''
+            };
+        }
+
+        collectGroup(targetImg) {
+            const scope = targetImg.closest('[data-lightbox-scope]') || targetImg.closest('main') || document;
+            const candidates = Array.from(scope.querySelectorAll('.zoomable-media img')).filter(el => {
+                const hiddenParent = el.closest('[hidden]');
+                return !hiddenParent;
+            });
+            const items = candidates.map(el => this.extractItem(el));
+            const idx = Math.max(0, candidates.indexOf(targetImg));
+            return { items, idx };
+        }
+
+        buildDOM() {
+            const root = document.createElement('div');
+            root.className = 'photo-lightbox';
+            root.setAttribute('role', 'dialog');
+            root.setAttribute('aria-modal', 'true');
+            root.setAttribute('aria-label', 'Просмотр фотографии в полном размере');
+            root.setAttribute('aria-hidden', 'true');
+
+            root.innerHTML = `
+                <div class="lightbox-backdrop" data-lb-close></div>
+                <div class="lightbox-shell" tabindex="-1">
+                    <div class="lightbox-topbar">
+                        <div class="lightbox-counter" data-lb-counter></div>
+                        <div class="lightbox-controls">
+                            <button type="button" class="lb-btn" data-lb-zoom-out aria-label="Уменьшить">−</button>
+                            <button type="button" class="lb-btn lb-btn--label" data-lb-zoom-reset aria-label="Сбросить масштаб">100%</button>
+                            <button type="button" class="lb-btn" data-lb-zoom-in aria-label="Приблизить">+</button>
+                            <button type="button" class="lb-btn lb-btn--close" data-lb-close aria-label="Закрыть просмотр">✕</button>
+                        </div>
+                    </div>
+                    <div class="lightbox-stage" data-lb-stage>
+                        <button type="button" class="lb-nav lb-nav--prev" data-lb-prev aria-label="Предыдущее фото">‹</button>
+                        <div class="lightbox-viewport" data-lb-viewport>
+                            <img class="lightbox-img" data-lb-img alt="">
+                        </div>
+                        <button type="button" class="lb-nav lb-nav--next" data-lb-next aria-label="Следующее фото">›</button>
+                    </div>
+                    <div class="lightbox-footer">
+                        <div class="lightbox-caption">
+                            <h3 data-lb-title></h3>
+                            <p data-lb-desc></p>
+                        </div>
+                        <div class="lightbox-footer-right">
+                            <a class="btn btn-primary btn-sm lightbox-detail-btn" data-lb-link hidden>Подробнее об установке <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </div>
+                    <div class="lightbox-thumbs" data-lb-thumbs></div>
+                </div>
+            `;
+            document.body.appendChild(root);
+            this.root = root;
+            this.shell = root.querySelector('.lightbox-shell');
+            this.imgEl = root.querySelector('[data-lb-img]');
+            this.viewportEl = root.querySelector('[data-lb-viewport]');
+            this.counterEl = root.querySelector('[data-lb-counter]');
+            this.titleEl = root.querySelector('[data-lb-title]');
+            this.descEl = root.querySelector('[data-lb-desc]');
+            this.linkEl = root.querySelector('[data-lb-link]');
+            this.thumbsEl = root.querySelector('[data-lb-thumbs]');
+            this.zoomResetBtn = root.querySelector('[data-lb-zoom-reset]');
+            this.prevBtn = root.querySelector('[data-lb-prev]');
+            this.nextBtn = root.querySelector('[data-lb-next]');
+
+            root.querySelectorAll('[data-lb-close]').forEach(el => el.addEventListener('click', () => this.close()));
+            this.prevBtn.addEventListener('click', () => this.step(-1));
+            this.nextBtn.addEventListener('click', () => this.step(1));
+            root.querySelector('[data-lb-zoom-in]').addEventListener('click', () => this.setZoom(this.zoom + 0.8));
+            root.querySelector('[data-lb-zoom-out]').addEventListener('click', () => this.setZoom(this.zoom - 0.8));
+            this.zoomResetBtn.addEventListener('click', () => this.setZoom(1));
+
+            this.imgEl.addEventListener('dblclick', () => this.setZoom(this.zoom > 1.05 ? 1 : 2.2));
+            this.viewportEl.addEventListener('wheel', e => {
+                if (!this.isOpen()) return;
+                e.preventDefault();
+                this.setZoom(this.zoom + (e.deltaY < 0 ? 0.35 : -0.35));
+            }, { passive: false });
+
+            this.viewportEl.addEventListener('pointerdown', e => {
+                if (this.zoom <= 1.05) {
+                    this.touchStartX = e.clientX;
+                    return;
+                }
+                this.dragging = true;
+                this.dragMoved = false;
+                this.startX = e.clientX - this.panX;
+                this.startY = e.clientY - this.panY;
+                this.viewportEl.classList.add('is-dragging');
+                this.viewportEl.setPointerCapture(e.pointerId);
+            });
+
+            this.viewportEl.addEventListener('pointermove', e => {
+                if (!this.dragging) return;
+                const nx = e.clientX - this.startX;
+                const ny = e.clientY - this.startY;
+                if (Math.abs(nx - this.panX) > 3 || Math.abs(ny - this.panY) > 3) {
+                    this.dragMoved = true;
+                }
+                this.applyPan(nx, ny);
+            });
+
+            const endDrag = e => {
+                if (this.dragging) {
+                    this.dragging = false;
+                    this.viewportEl.classList.remove('is-dragging');
+                    return;
+                }
+                if (this.zoom <= 1.05 && this.touchStartX && e.pointerType === 'touch') {
+                    const dx = e.clientX - this.touchStartX;
+                    this.touchStartX = 0;
+                    if (Math.abs(dx) > 48) {
+                        this.step(dx < 0 ? 1 : -1);
+                    }
+                }
+            };
+            this.viewportEl.addEventListener('pointerup', endDrag);
+            this.viewportEl.addEventListener('pointercancel', endDrag);
+
+            this.viewportEl.addEventListener('click', e => {
+                if (e.target === this.viewportEl && !this.dragMoved && this.zoom <= 1.05) {
+                    this.close();
+                }
+            });
+        }
+
+        isOpen() {
+            return Boolean(this.root?.classList.contains('is-open'));
+        }
+
+        openForImage(targetImg) {
+            const { items, idx } = this.collectGroup(targetImg);
+            if (items.length === 0) return;
+            this.items = items;
+            this.lastFocused = targetImg;
+            this.renderThumbs();
+            this.show(idx);
+            this.root.classList.add('is-open');
+            this.root.setAttribute('aria-hidden', 'false');
+            this.scrollLock.lock('lightbox');
+            window.addEventListener('keydown', this.handleKeydown);
+            this.shell.focus();
+        }
+
+        close() {
+            if (!this.isOpen()) return;
+            this.root.classList.remove('is-open');
+            this.root.setAttribute('aria-hidden', 'true');
+            this.scrollLock.unlock('lightbox');
+            window.removeEventListener('keydown', this.handleKeydown);
+            this.setZoom(1);
+            if (this.lastFocused && typeof this.lastFocused.focus === 'function') {
+                this.lastFocused.focus();
+            }
+        }
+
+        step(delta) {
+            if (this.items.length <= 1) return;
+            const next = (this.index + delta + this.items.length) % this.items.length;
+            this.show(next);
+        }
+
+        show(idx) {
+            this.index = idx;
+            const item = this.items[idx];
+            this.setZoom(1);
+            this.imgEl.src = item.src;
+            this.imgEl.alt = item.alt || item.title;
+            this.counterEl.textContent = `${idx + 1} / ${this.items.length}`;
+            this.titleEl.textContent = item.title;
+            this.descEl.textContent = item.desc;
+
+            if (item.href) {
+                this.linkEl.href = item.href;
+                this.linkEl.hidden = false;
+            } else {
+                this.linkEl.removeAttribute('href');
+                this.linkEl.hidden = true;
+            }
+
+            const multi = this.items.length > 1;
+            this.prevBtn.hidden = !multi;
+            this.nextBtn.hidden = !multi;
+            this.thumbsEl.hidden = !multi;
+
+            this.thumbsEl.querySelectorAll('button').forEach((btn, i) => {
+                btn.classList.toggle('is-active', i === idx);
+                if (i === idx) {
+                    btn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+                }
+            });
+        }
+
+        renderThumbs() {
+            this.thumbsEl.replaceChildren();
+            if (this.items.length <= 1) return;
+            this.items.forEach((item, i) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'lb-thumb';
+                btn.setAttribute('aria-label', `Фото ${i + 1}: ${item.title}`);
+                const thumb = document.createElement('img');
+                thumb.src = item.src;
+                thumb.alt = '';
+                thumb.loading = 'lazy';
+                btn.appendChild(thumb);
+                btn.addEventListener('click', () => this.show(i));
+                this.thumbsEl.appendChild(btn);
+            });
+        }
+
+        setZoom(next) {
+            this.zoom = Math.min(3.5, Math.max(1, Math.round(next * 100) / 100));
+            if (this.zoom <= 1.05) {
+                this.zoom = 1;
+                this.panX = 0;
+                this.panY = 0;
+            }
+            this.viewportEl.classList.toggle('is-zoomed', this.zoom > 1);
+            this.zoomResetBtn.textContent = `${Math.round(this.zoom * 100)}%`;
+            this.applyPan(this.panX, this.panY);
+        }
+
+        applyPan(x, y) {
+            const rect = this.viewportEl.getBoundingClientRect();
+            const maxX = Math.max(0, (rect.width * (this.zoom - 1)) / 2);
+            const maxY = Math.max(0, (rect.height * (this.zoom - 1)) / 2);
+            this.panX = Math.max(-maxX, Math.min(maxX, x));
+            this.panY = Math.max(-maxY, Math.min(maxY, y));
+            this.imgEl.style.transform = `translate3d(${this.panX}px, ${this.panY}px, 0) scale(${this.zoom})`;
+        }
+
+        handleKeydown(event) {
+            if (!this.isOpen()) return;
+            if (event.key === 'Escape') {
+                this.close();
+                return;
+            }
+            if (event.key === 'ArrowRight') {
+                event.preventDefault();
+                this.step(1);
+                return;
+            }
+            if (event.key === 'ArrowLeft') {
+                event.preventDefault();
+                this.step(-1);
+                return;
+            }
+            if (event.key === '+' || event.key === '=') {
+                event.preventDefault();
+                this.setZoom(this.zoom + 0.6);
+                return;
+            }
+            if (event.key === '-') {
+                event.preventDefault();
+                this.setZoom(this.zoom - 0.6);
+                return;
+            }
+            if (event.key === '0') {
+                this.setZoom(1);
+                return;
+            }
+            if (event.key === 'Tab') {
+                const focusables = Array.from(this.shell.querySelectorAll(FOCUSABLE_SELECTOR)).filter(el => !el.hidden && el.offsetParent !== null);
+                if (focusables.length === 0) return;
+                const first = focusables[0];
+                const last = focusables.at(-1);
+                if (event.shiftKey && (document.activeElement === first || document.activeElement === this.shell)) {
+                    event.preventDefault();
+                    last.focus();
+                } else if (!event.shiftKey && document.activeElement === last) {
+                    event.preventDefault();
+                    first.focus();
+                }
+            }
+        }
+    }
+
     class SiteApplication {
         constructor(documentRoot) {
             this.document = documentRoot;
@@ -549,7 +940,9 @@
                     scrollLock: this.scrollLock,
                     solutions: SOLUTIONS
                 }),
-                new ContactFormController(documentRoot.querySelector('.contact-form'))
+                new ContactFormController(documentRoot.querySelector('.contact-form')),
+                new PortfolioFilter(documentRoot.querySelector('[data-portfolio-filter-root]')),
+                new PhotoLightbox({ scrollLock: this.scrollLock })
             ];
         }
 

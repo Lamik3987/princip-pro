@@ -13,8 +13,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/home.css?v=4">
-    <link rel="stylesheet" href="../css/site-theme.css?v=4">
+    <link rel="stylesheet" href="../css/home.css?v=5">
+    <link rel="stylesheet" href="../css/site-theme.css?v=5">
 </head>
 <body class="page-product">
     <a class="skip-link" href="#main-content">Перейти к содержимому</a>
@@ -28,14 +28,14 @@
             <a href="../index.html">Главная</a>
             <a href="../equipment.html" aria-current="page">Оборудование</a>
             <a href="../services.html">Услуги</a>
-            <a href="../portfolio.html">Проекты</a>
+            <a href="../portfolio.html">Проекты и фото</a>
             <a href="../about.html">Компания</a>
             <a class="site-nav-cta" href="../contact.html"><span>Обсудить проект</span><span aria-hidden="true">↗</span></a>
         </nav>
         <a class="header-contact" href="../contact.html"><span>Обсудить проект</span><span aria-hidden="true">↗</span></a>
     </header>
 
-    <main id="main-content">
+    <main id="main-content" data-lightbox-scope>
         <section class="product-hero">
             <div class="product-hero__copy">
                 <div class="breadcrumbs">
@@ -86,12 +86,20 @@
         </section>
 
         <section class="product-gallery" aria-label="Реализованные образцы">
-            <p class="section-kicker">Фото с производства и объектов</p>
-            <h2>Примеры исполнения</h2>
+            <div class="product-gallery__head">
+                <div>
+                    <p class="section-kicker">Фото с производства и объектов</p>
+                    <h2>Примеры исполнения</h2>
+                </div>
+                <p class="product-gallery__hint">Нажмите на фото, чтобы приблизить и полистать галерею</p>
+            </div>
             <div class="gallery-grid">
-                    <figure><img src="../images/equipment/real/direct-1.webp" alt="Линия установок прямого электролиза на объекте" width="1800" height="1013" loading="lazy" decoding="async"></figure>
-                    <figure><img src="../images/equipment/real/direct-2.webp" alt="Электролизёрный узел с титановыми электродами" width="1800" height="1350" loading="lazy" decoding="async"></figure>
-                    <figure><img src="../images/equipment/real/direct-3.webp" alt="Автоматика и узел подключения установки электролиза" width="1800" height="1335" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../images/equipment/real/direct-1.webp" alt="Линия установок прямого электролиза на объекте" width="1800" height="1013" loading="lazy" decoding="async"><figcaption>Линия установок прямого электролиза на объекте</figcaption></figure>
+                    <figure><img src="../images/equipment/real/direct-2.webp" alt="Электролизёрный узел с титановыми электродами" width="1800" height="1350" loading="lazy" decoding="async"><figcaption>Электролизёрный узел с титановыми электродами</figcaption></figure>
+                    <figure><img src="../images/equipment/real/direct-3.webp" alt="Автоматика и узел подключения установки электролиза" width="1800" height="1335" loading="lazy" decoding="async"><figcaption>Автоматика и узел подключения установки электролиза</figcaption></figure>
+                    <figure><img src="../images/gallery/direct-rack-1.webp" alt="Установка прямого электролиза на сварной раме" width="1600" height="900" loading="lazy" decoding="async"><figcaption>Установка прямого электролиза на сварной раме</figcaption></figure>
+                    <figure><img src="../images/gallery/direct-chamber-2.webp" alt="Электролизная ячейка в сборе с полимерной обвязкой" width="1600" height="1186" loading="lazy" decoding="async"><figcaption>Электролизная ячейка в сборе с полимерной обвязкой</figcaption></figure>
+                    <figure><img src="../images/gallery/direct-station-4.webp" alt="Смонтированная электролизная станция с ротаметрами контроля" width="1600" height="1201" loading="lazy" decoding="async"><figcaption>Смонтированная электролизная станция с ротаметрами контроля</figcaption></figure>
             </div>
         </section>
         <section class="product-section related">
@@ -132,7 +140,7 @@
                 <ul class="footer-list">
                     <li><a href="../equipment.html">Оборудование</a></li>
                     <li><a href="../services.html">Услуги</a></li>
-                    <li><a href="../portfolio.html">Проекты</a></li>
+                    <li><a href="../portfolio.html">Проекты и фото</a></li>
                     <li><a href="../about.html">О компании</a></li>
                 </ul>
             </div>
@@ -140,7 +148,6 @@
                 <p class="footer-col-title">Информация</p>
                 <ul class="footer-list">
                     <li><a href="../docs.html">Документация</a></li>
-                    <li><a href="../reviews.html">Отзывы</a></li>
                     <li><a href="../contact.html">Контакты</a></li>
                     <li><a href="../policy.html">Политика ПДн</a></li>
                 </ul>
@@ -161,6 +168,6 @@
         </div>
     </footer>
 
-    <script src="../js/site-ui.js?v=4" defer></script>
+    <script src="../js/site-ui.js?v=5" defer></script>
 </body>
 </html>
