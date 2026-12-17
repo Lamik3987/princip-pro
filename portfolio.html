@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
@@ -13,8 +13,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/home.css?v=5">
-    <link rel="stylesheet" href="css/site-theme.css?v=5">
+    <link rel="stylesheet" href="css/home.css?v=6">
+    <link rel="stylesheet" href="css/site-theme.css?v=6">
 </head>
 <body class="page-portfolio">
     <a class="skip-link" href="#main-content">Перейти к содержимому</a>
@@ -42,7 +42,7 @@
                     <a href="index.html">Главная</a> <span aria-hidden="true">/</span> <span>Проекты и фото</span>
                 </div>
                 <h1>Реализованные проекты и фото</h1>
-                <p>Фотографии производственных сборок, шкафов автоматики и смонтированных станций. Нажмите на любой снимок, чтобы увеличить его, полистать галерею или перейти к характеристикам установки.</p>
+                <p>Нажмите на карточку для перехода к установке, на фото — чтобы открыть альбом этой установки, или переключитесь в «Фотоальбом» для просмотра всех снимков подряд.</p>
             </div>
         </section>
 
@@ -60,7 +60,17 @@
                         <button type="button" class="filter-btn" data-filter="automation" aria-pressed="false">АСУ ТП и КИП</button>
                         <button type="button" class="filter-btn" data-filter="montage" aria-pressed="false">Монтаж и сервис</button>
                     </div>
-                    <div class="filter-count" data-filter-count aria-live="polite">Показано: 36</div>
+                    <div class="portfolio-toolbar-controls">
+                        <div class="view-switch" role="group" aria-label="Режим отображения галереи">
+                            <button type="button" class="view-switch-btn is-active" data-portfolio-view="cards" aria-pressed="true">Карточки</button>
+                            <button type="button" class="view-switch-btn" data-portfolio-view="album" aria-pressed="false">Фотоальбом</button>
+                        </div>
+                        <button type="button" class="album-play-btn" data-open-full-album>
+                            <span>Листать все фото</span>
+                            <span class="album-play-count" data-filter-count aria-live="polite">36</span>
+                            <span aria-hidden="true">▶</span>
+                        </button>
+                    </div>
                 </div>
 
                 <div class="projects-grid">
@@ -627,6 +637,6 @@
         </div>
     </footer>
 
-    <script src="js/site-ui.js?v=5" defer></script>
+    <script src="js/site-ui.js?v=6" defer></script>
 </body>
 </html>

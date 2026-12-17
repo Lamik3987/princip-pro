@@ -533,12 +533,211 @@
         }
     }
 
+    const EQUIPMENT_ALBUMS = Object.freeze({
+        'iron-removal': {
+            title: 'Станция водоподготовки',
+            href: 'equipment/iron-removal.html',
+            photos: [
+                { src: 'images/equipment/iron-removal.webp', caption: 'Станция водоподготовки: комплексы аэрации и фильтрации для удаления железа, марганца и сероводорода.' },
+                { src: 'images/gallery/water-columns-1.webp', caption: 'Напорные фильтрующие и аэрационные колонны на раме с трубной обвязкой НПВХ.' },
+                { src: 'images/gallery/water-piping-2.webp', caption: 'Коллекторная обвязка фильтров исходной, очищенной и промывной воды.' },
+                { src: 'images/gallery/water-valves-3.webp', caption: 'Запорно-регулирующая арматура с электроприводами на линии фильтрации.' },
+                { src: 'images/gallery/water-kip-4.webp', caption: 'Узел КИП контроля перепада давления и мгновенного расхода воды.' },
+                { src: 'images/gallery/water-line-5.webp', caption: 'Многоступенчатая промышленная линия водоподготовки.' },
+                { src: 'images/equipment/cottage-filtration.webp', caption: 'Станция обезжелезивания для водозаборного узла посёлка.' }
+            ]
+        },
+        'water-softener': {
+            title: 'Установка умягчения',
+            href: 'equipment/water-softener.html',
+            photos: [
+                { src: 'images/equipment/water-softener.webp', caption: 'Установка умягчения воды: ионообменные системы для защиты котельных и технологических линий.' },
+                { src: 'images/gallery/softener-duplex-1.webp', caption: 'Дуплексная установка непрерывного умягчения с солевыми баками.' },
+                { src: 'images/gallery/softener-cascade-2.webp', caption: 'Многоколонный каскад умягчения для промышленной котельной.' },
+                { src: 'images/gallery/water-kip-4.webp', caption: 'Узел контроля расхода и давления линии умягчения.' }
+            ]
+        },
+        ultrafiltration: {
+            title: 'Установка ультрафильтрационная',
+            href: 'equipment/ultrafiltration.html',
+            photos: [
+                { src: 'images/equipment/ultrafiltration.jpg', caption: 'Ультрафильтрационная установка 30 м³/ч (очищает до 0,01 мкм, затраты на промывку до 5%).' },
+                { src: 'images/gallery/uf-piping-1.webp', caption: 'Обвязка мембранных модулей и дисковые затворы ультрафильтрации.' },
+                { src: 'images/gallery/water-piping-2.webp', caption: 'Коллекторный узел обратной и химической промывки (CEB / CIP).' },
+                { src: 'images/gallery/water-valves-3.webp', caption: 'Автоматическая арматура переключения технологических потоков.' }
+            ]
+        },
+        'modular-water-treatment': {
+            title: 'Блочно‑модульная станция',
+            href: 'equipment/modular-water-treatment.html',
+            photos: [
+                { src: 'images/equipment/modular-station.webp', caption: 'Блочно-модульная станция водоподготовки полной заводской готовности в утеплённом контейнере.' },
+                { src: 'images/equipment/real/modular-1.webp', caption: 'Блок-контейнерная станция водоподготовки — общий вид.' },
+                { src: 'images/equipment/real/modular-2.webp', caption: 'Узлы фильтрации и трубопроводная обвязка внутри модуля.' },
+                { src: 'images/equipment/real/modular-3.webp', caption: 'Модульная установка обеззараживания и автоматики.' },
+                { src: 'images/gallery/modular-exterior-1.webp', caption: 'Утеплённый блок-контейнер водоочистки для круглогодичной эксплуатации.' },
+                { src: 'images/gallery/modular-interior-2.webp', caption: 'Внутреннее размещение фильтров, насосов и щита АСУ ТП в модуле.' },
+                { src: 'images/gallery/modular-site-3.webp', caption: 'Смонтированная блочно-модульная станция на площадке заказчика.' }
+            ]
+        },
+        'direct-electrolysis': {
+            title: 'Установка прямого электролиза',
+            href: 'equipment/direct-electrolysis.html',
+            photos: [
+                { src: 'images/equipment/direct-electrolysis.webp', caption: 'Установка прямого электролиза: безреагентное обеззараживание воды на объекте.' },
+                { src: 'images/equipment/real/direct-1.webp', caption: 'Линия установок прямого электролиза на объекте.' },
+                { src: 'images/equipment/real/direct-2.webp', caption: 'Электролизёрный узел с титановыми электродами ОРТА / ММО.' },
+                { src: 'images/equipment/real/direct-3.webp', caption: 'Автоматика и узел подключения установки электролиза.' },
+                { src: 'images/gallery/direct-rack-1.webp', caption: 'Установка прямого электролиза на сварной раме.' },
+                { src: 'images/gallery/direct-chamber-2.webp', caption: 'Электролизная ячейка в сборе с полимерной обвязкой.' },
+                { src: 'images/gallery/direct-station-4.webp', caption: 'Смонтированная электролизная станция с ротаметрами контроля.' }
+            ]
+        },
+        electrocoagulator: {
+            title: 'Электрокоагулятор',
+            href: 'equipment/electrocoagulator.html',
+            photos: [
+                { src: 'images/equipment/electrocoagulator.webp', caption: 'Электрокоагулятор для безреагентной очистки промышленных и ливневых сточных вод.' },
+                { src: 'images/equipment/real/electrocoag-1.webp', caption: 'Промышленный электрокоагулятор в цехе.' },
+                { src: 'images/equipment/real/electrocoag-2.webp', caption: 'Электродный блок электрокоагулятора со съёмными кассетами.' },
+                { src: 'images/equipment/real/electrocoag-3.webp', caption: 'Комплекс очистки промышленных стоков с электрокоагуляцией.' },
+                { src: 'images/gallery/electrocoag-dual-1.webp', caption: 'Сдвоенный электрокоагулятор для промышленных стоков.' },
+                { src: 'images/gallery/electrocoag-wall-2.webp', caption: 'Компактный электрокоагуляционный блок на сварной раме.' },
+                { src: 'images/gallery/electrocoag-shop-3.webp', caption: 'Контрольные испытания электродной сборки на производстве.' }
+            ]
+        },
+        'membrane-electrolysis': {
+            title: 'Установка мембранного электролиза',
+            href: 'equipment/membrane-electrolysis.html',
+            photos: [
+                { src: 'images/equipment/membrane-electrolysis.jpg', caption: 'Установка мембранного электролиза для получения гипохлорита натрия из соли на объекте.' },
+                { src: 'images/gallery/membrane-elsol-1.webp', caption: 'Установка мембранного электролиза «ЭЛСОЛ» в сборе на раме.' },
+                { src: 'images/gallery/membrane-frame-2.webp', caption: 'Рамная сборка солевого и электролизного контуров.' },
+                { src: 'images/gallery/membrane-room-3.webp', caption: 'Электролизный цех с баками рассола, продукта и вентиляцией.' },
+                { src: 'images/gallery/membrane-panel-4.webp', caption: 'Щит управления установкой мембранного электролиза.' },
+                { src: 'images/gallery/membrane-complex-5.webp', caption: 'Высокопроизводительный комплекс синтеза гипохлорита натрия.' },
+                { src: 'images/equipment/company-plant.webp', caption: 'Промышленный узел водоподготовки и дозирования на предприятии.' }
+            ]
+        },
+        'industrial-uv': {
+            title: 'Промышленный УФ‑стерилизатор',
+            href: 'equipment/industrial-uv.html',
+            photos: [
+                { src: 'images/equipment/uv-industrial.webp', caption: 'Промышленный УФ-стерилизатор в корпусе из нержавеющей стали AISI 304/316L.' },
+                { src: 'images/gallery/bio-module-1.webp', caption: 'Модуль финишной доочистки и УФ-обеззараживания на объекте.' },
+                { src: 'images/gallery/montage-weld-1.webp', caption: 'Обвязка камер обеззараживания трубопроводами из нержавеющей стали.' },
+                { src: 'images/gallery/water-valves-3.webp', caption: 'Запорно-регулирующая арматура на напорной линии после УФ-стерилизатора.' }
+            ]
+        },
+        'control-cabinet': {
+            title: 'Шкаф управления АСУ ТП',
+            href: 'equipment/control-cabinet.html',
+            photos: [
+                { src: 'images/equipment/control-cabinet.jpg', caption: 'Шкаф управления АСУ ТП на базе ПЛК, частотных приводов и сенсорных панелей.' },
+                { src: 'images/equipment/real/automation-1.webp', caption: 'Шкаф автоматизации водоочистки с контроллером и модулями ввода-вывода.' },
+                { src: 'images/equipment/real/automation-2.webp', caption: 'Внутренний монтаж проводников и клеммников в шкафу управления.' },
+                { src: 'images/equipment/real/automation-3.webp', caption: 'Лицевая панель шкафа управления с индикацией и органами управления.' },
+                { src: 'images/gallery/asutp-inside-1.webp', caption: 'Промышленная компоновка силовых автоматов, ПЛК и клеммных реек.' },
+                { src: 'images/gallery/asutp-door-2.webp', caption: 'Дверца шкафа управления с сенсорной HMI-панелью и индикацией.' },
+                { src: 'images/gallery/asutp-hmi-3.webp', caption: 'Подключённый узел АСУ ТП и диспетчеризации на промышленной станции.' }
+            ]
+        },
+        'operator-panel': {
+            title: 'Панель оператора HMI',
+            href: 'equipment/operator-panel.html',
+            photos: [
+                { src: 'images/equipment/operator-panel.webp', caption: 'Сенсорная панель оператора с мнемосхемами водоподготовки и журналом аварий.' },
+                { src: 'images/gallery/asutp-door-2.webp', caption: 'Сенсорная панель оператора HMI на лицевой двери шкафа АСУ ТП.' },
+                { src: 'images/gallery/asutp-hmi-3.webp', caption: 'Интерфейс управления технологическими режимами водоподготовки.' },
+                { src: 'images/gallery/membrane-panel-4.webp', caption: 'Щит локального управления электролизной станцией.' }
+            ]
+        },
+        'remote-monitoring': {
+            title: 'Удалённый мониторинг SCADA',
+            href: 'equipment/remote-monitoring.html',
+            photos: [
+                { src: 'images/equipment/remote-monitoring.webp', caption: 'Удалённый мониторинг и диспетчеризация насосных и станций водоочистки 24/7.' },
+                { src: 'images/gallery/asutp-hmi-3.webp', caption: 'Стойка диспетчеризации и телеметрии очистных сооружений.' },
+                { src: 'images/gallery/modular-interior-2.webp', caption: 'Щит телеметрии внутри автономной блочно-модульной станции.' },
+                { src: 'images/gallery/parts-kip-1.webp', caption: 'Первичные преобразователи и датчики удалённого контроля.' }
+            ]
+        },
+        pumps: {
+            title: 'Насосное оборудование',
+            href: 'equipment/pumps.html',
+            photos: [
+                { src: 'images/equipment/pumps.webp', caption: 'Промышленные дозирующие, многоступенчатые и повысительные насосы.' },
+                { src: 'images/gallery/parts-pumps-1.webp', caption: 'Мембранные насосы-дозаторы и повысительные насосные агрегаты.' },
+                { src: 'images/gallery/direct-station-4.webp', caption: 'Узел дозирования реагентов с расходомерами на линии электролиза.' },
+                { src: 'images/gallery/modular-interior-2.webp', caption: 'Насосная станция повышения давления внутри модульного комплекса.' }
+            ]
+        },
+        instrumentation: {
+            title: 'Контрольно‑измерительные приборы',
+            href: 'equipment/instrumentation.html',
+            photos: [
+                { src: 'images/equipment/instrumentation.webp', caption: 'Датчики давления, расхода, pH, ОВП, электропроводности и активного хлора.' },
+                { src: 'images/gallery/parts-kip-1.webp', caption: 'Приборы контроля расхода, давления и качества технологической воды.' },
+                { src: 'images/gallery/water-kip-4.webp', caption: 'Манометрические и расходомерные узлы на трубопроводной линии.' },
+                { src: 'images/gallery/membrane-panel-4.webp', caption: 'Индикация и управление по сигналам КИП в электролизном щите.' }
+            ]
+        },
+        'pipe-fittings': {
+            title: 'Трубопроводная арматура',
+            href: 'equipment/pipe-fittings.html',
+            photos: [
+                { src: 'images/equipment/pipe-fittings.webp', caption: 'Трубы и фитинги НПВХ/ХПВХ, дисковые затворы с электроприводом и нержавеющая арматура.' },
+                { src: 'images/gallery/montage-flange-2.webp', caption: 'Фланцевые соединения и запорные затворы высокого давления.' },
+                { src: 'images/gallery/water-valves-3.webp', caption: 'Запорно-регулирующая полимерная и дисковая арматура на линии.' },
+                { src: 'images/gallery/montage-weld-1.webp', caption: 'Трубопроводные узлы из нержавеющей стали с аргоновой сваркой.' }
+            ]
+        }
+    });
+
+    class CardLinkController {
+        constructor(documentRoot) {
+            this.document = documentRoot;
+        }
+
+        init() {
+            const cards = this.document.querySelectorAll('.home-equipment-card, .equipment-card, .project-item, .home-project-card');
+            cards.forEach(card => {
+                const primaryLink = this.findPrimaryLink(card);
+                if (!primaryLink) return;
+                const href = primaryLink.getAttribute('href');
+                if (!href) return;
+
+                card.classList.add('is-card-link');
+                card.addEventListener('click', event => {
+                    if (card.closest('.projects-grid.is-album-view')) return;
+                    if (event.target.closest('a, button, .zoomable-media')) return;
+                    if (window.getSelection && window.getSelection().toString().trim().length > 0) return;
+
+                    if (event.metaKey || event.ctrlKey || event.shiftKey) {
+                        window.open(href, '_blank', 'noopener');
+                    } else {
+                        window.location.href = href;
+                    }
+                });
+            });
+        }
+
+        findPrimaryLink(card) {
+            const links = Array.from(card.querySelectorAll('a[href]'));
+            return links.find(a => !a.getAttribute('href').includes('contact.html')) || links[0] || null;
+        }
+    }
+
     class PortfolioFilter {
-        constructor(root) {
+        constructor(root, { lightbox }) {
             this.root = root;
+            this.lightbox = lightbox;
             this.buttons = root ? Array.from(root.querySelectorAll('[data-filter]')) : [];
+            this.viewButtons = root ? Array.from(root.querySelectorAll('[data-portfolio-view]')) : [];
             this.items = root ? Array.from(root.querySelectorAll('[data-category]')) : [];
+            this.grid = root?.querySelector('.projects-grid') || null;
             this.countEl = root?.querySelector('[data-filter-count]') || null;
+            this.playAlbumBtn = root?.querySelector('[data-open-full-album]') || null;
         }
 
         init() {
@@ -546,9 +745,35 @@
             this.buttons.forEach(btn => {
                 btn.addEventListener('click', () => this.apply(btn.dataset.filter || 'all'));
             });
-            const initial = new URLSearchParams(window.location.search).get('category') || 'all';
+            this.viewButtons.forEach(btn => {
+                btn.addEventListener('click', () => this.setView(btn.dataset.portfolioView || 'cards'));
+            });
+            if (this.playAlbumBtn) {
+                this.playAlbumBtn.addEventListener('click', () => {
+                    this.lightbox?.openPortfolioAlbum(this.root, this.playAlbumBtn);
+                });
+            }
+
+            const params = new URLSearchParams(window.location.search);
+            const initial = params.get('category') || 'all';
             const hasInitial = this.buttons.some(b => b.dataset.filter === initial);
             this.apply(hasInitial ? initial : 'all');
+
+            const initialView = params.get('view') === 'album' ? 'album' : 'cards';
+            this.setView(initialView);
+        }
+
+        setView(mode) {
+            const isAlbum = mode === 'album';
+            if (this.grid) {
+                this.grid.classList.toggle('is-album-view', isAlbum);
+            }
+            this.root.dataset.view = isAlbum ? 'album' : 'cards';
+            this.viewButtons.forEach(btn => {
+                const active = (btn.dataset.portfolioView || 'cards') === (isAlbum ? 'album' : 'cards');
+                btn.classList.toggle('is-active', active);
+                btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+            });
         }
 
         apply(filter) {
@@ -565,7 +790,11 @@
                 if (match) visible++;
             });
             if (this.countEl) {
-                this.countEl.textContent = `Показано: ${visible}`;
+                if (this.countEl.classList.contains('album-play-count')) {
+                    this.countEl.textContent = String(visible);
+                } else {
+                    this.countEl.textContent = `Показано: ${visible}`;
+                }
             }
         }
     }
@@ -608,34 +837,80 @@
                 const host = img.parentElement;
                 if (!host) return;
                 host.classList.add('zoomable-media');
+
+                const albumCount = this.getAlbumCountForImage(img);
+
                 if (!host.querySelector('.zoom-badge')) {
                     const badge = document.createElement('span');
-                    badge.className = 'zoom-badge';
+                    badge.className = albumCount > 1 ? 'zoom-badge zoom-badge--album' : 'zoom-badge';
                     badge.setAttribute('aria-hidden', 'true');
-                    badge.innerHTML = '<svg viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5M8.5 6v5M6 8.5h5"/></svg>';
+                    const countHtml = albumCount > 1 ? `<span>${albumCount}</span>` : '';
+                    badge.innerHTML = `<svg viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5M8.5 6v5M6 8.5h5"/></svg>${countHtml}`;
                     host.appendChild(badge);
                 }
                 img.tabIndex = 0;
                 img.setAttribute('role', 'button');
-                img.setAttribute('aria-label', `Открыть фото в полном размере: ${img.alt || 'оборудование'}`);
+                const albumHint = albumCount > 1 ? ` (альбом: ${albumCount} фото)` : '';
+                img.setAttribute('aria-label', `Открыть фото в полном размере: ${img.alt || 'оборудование'}${albumHint}`);
 
-                const openThis = () => this.openForImage(img);
+                const openThis = event => {
+                    event.stopPropagation();
+                    this.openForImage(img);
+                };
                 img.addEventListener('click', openThis);
                 img.addEventListener('keydown', e => {
                     if (e.key === 'Enter' || e.key === ' ') {
                         e.preventDefault();
-                        openThis();
+                        e.stopPropagation();
+                        this.openForImage(img);
                     }
                 });
             });
         }
 
+        resolveAssetPath(relativePath) {
+            if (!relativePath) return '';
+            if (/^(https?:|\/|data:|\.\.\/)/.test(relativePath)) return relativePath;
+            return window.location.pathname.includes('/equipment/') ? `../${relativePath}` : relativePath;
+        }
+
+        normalizePathKey(src) {
+            if (!src) return '';
+            const clean = src.split(/[?#]/)[0];
+            const idx = clean.indexOf('images/');
+            return idx >= 0 ? clean.slice(idx) : clean;
+        }
+
+        extractEquipmentSlug(href) {
+            if (!href) return null;
+            const match = href.match(/equipment\/([a-z0-9-]+)\.html/i);
+            return match ? match[1] : null;
+        }
+
+        getCardDetailHref(img) {
+            if (img.dataset.lightboxHref) return img.dataset.lightboxHref;
+            const card = img.closest('article, .service-section, .product-hero');
+            if (!card) return '';
+            const links = Array.from(card.querySelectorAll('a[href]'));
+            const detail = links.find(a => !a.getAttribute('href').includes('contact.html')) || links[0];
+            return detail?.getAttribute('href') || '';
+        }
+
+        getAlbumCountForImage(img) {
+            if (img.closest('.page-product')) return 0;
+            const href = this.getCardDetailHref(img);
+            const slug = this.extractEquipmentSlug(href);
+            const album = slug ? EQUIPMENT_ALBUMS[slug] : null;
+            return album ? album.photos.length : 0;
+        }
+
         extractItem(img) {
             const card = img.closest('article, figure, .service-section, .about-grid, .product-hero');
             const titleEl = card?.querySelector('h3, h2, h1') || document.querySelector('h1');
-            const descEl = card?.querySelector('.project-info p, .home-equipment-body p, .equipment-card-body p, .service-info > p, .product-hero__copy > p');
-            const linkEl = card?.querySelector('a.btn, a.home-equipment-btn, a.home-project-link');
+            const descEl = card?.querySelector('.project-info p, .home-equipment-body p, .home-project-body p, .equipment-card-body p, .service-info > p, .product-hero__copy > p');
             const captionText = img.closest('figure')?.querySelector('figcaption')?.textContent?.trim();
+            const isProductPage = Boolean(img.closest('.page-product'));
+            const href = isProductPage ? '' : this.getCardDetailHref(img);
 
             return {
                 img,
@@ -643,19 +918,67 @@
                 alt: img.alt || '',
                 title: img.dataset.lightboxTitle || titleEl?.textContent?.trim() || img.alt || 'Принцип‑Про',
                 desc: img.dataset.lightboxDesc || captionText || descEl?.textContent?.trim() || img.alt || '',
-                href: img.dataset.lightboxHref || linkEl?.getAttribute('href') || ''
+                href
             };
         }
 
         collectGroup(targetImg) {
-            const scope = targetImg.closest('[data-lightbox-scope]') || targetImg.closest('main') || document;
-            const candidates = Array.from(scope.querySelectorAll('.zoomable-media img')).filter(el => {
-                const hiddenParent = el.closest('[hidden]');
-                return !hiddenParent;
-            });
+            // 1. Inside a specific product page: cycle through ONLY this product's hero + gallery photos
+            if (targetImg.closest('.page-product')) {
+                const scope = targetImg.closest('[data-lightbox-scope]') || targetImg.closest('main') || document;
+                const candidates = Array.from(scope.querySelectorAll('.zoomable-media img')).filter(el => !el.closest('[hidden]'));
+                const items = candidates.map(el => this.extractItem(el));
+                const idx = Math.max(0, candidates.indexOf(targetImg));
+                return { items, idx };
+            }
+
+            // 2. Portfolio page in unified "Фотоальбом" mode: cycle through ALL visible project photos
+            if (targetImg.closest('.projects-grid.is-album-view')) {
+                const root = targetImg.closest('[data-portfolio-filter-root]') || document;
+                const candidates = Array.from(root.querySelectorAll('.project-item:not([hidden]) .zoomable-media img'));
+                const items = candidates.map(el => this.extractItem(el));
+                const idx = Math.max(0, candidates.indexOf(targetImg));
+                return { items, idx };
+            }
+
+            // 3. Individual Equipment / Project Card: open ONLY this specific equipment's own photo album
+            const clickedItem = this.extractItem(targetImg);
+            const slug = this.extractEquipmentSlug(clickedItem.href);
+            const album = slug ? EQUIPMENT_ALBUMS[slug] : null;
+
+            if (album && album.photos.length > 0) {
+                const items = album.photos.map(photo => ({
+                    src: this.resolveAssetPath(photo.src),
+                    alt: photo.caption,
+                    title: album.title,
+                    desc: photo.caption,
+                    href: this.resolveAssetPath(album.href)
+                }));
+                const clickedKey = this.normalizePathKey(targetImg.getAttribute('src') || clickedItem.src);
+                const matchIdx = items.findIndex(item => this.normalizePathKey(item.src) === clickedKey);
+                if (matchIdx >= 0) {
+                    return { items, idx: matchIdx };
+                }
+                items.unshift({
+                    src: clickedItem.src,
+                    alt: clickedItem.alt,
+                    title: clickedItem.title,
+                    desc: clickedItem.desc,
+                    href: this.resolveAssetPath(album.href)
+                });
+                return { items, idx: 0 };
+            }
+
+            // 4. Single standalone photo (no mixing unrelated equipment)
+            return { items: [clickedItem], idx: 0 };
+        }
+
+        openPortfolioAlbum(root, triggerEl) {
+            if (!root || !this.root) return;
+            const candidates = Array.from(root.querySelectorAll('.project-item:not([hidden]) .zoomable-media img'));
+            if (candidates.length === 0) return;
             const items = candidates.map(el => this.extractItem(el));
-            const idx = Math.max(0, candidates.indexOf(targetImg));
-            return { items, idx };
+            this.openItems(items, 0, triggerEl);
         }
 
         buildDOM() {
@@ -776,11 +1099,10 @@
             return Boolean(this.root?.classList.contains('is-open'));
         }
 
-        openForImage(targetImg) {
-            const { items, idx } = this.collectGroup(targetImg);
-            if (items.length === 0) return;
+        openItems(items, idx, focusTarget) {
+            if (!items || items.length === 0) return;
             this.items = items;
-            this.lastFocused = targetImg;
+            this.lastFocused = focusTarget || null;
             this.renderThumbs();
             this.show(idx);
             this.root.classList.add('is-open');
@@ -788,6 +1110,11 @@
             this.scrollLock.lock('lightbox');
             window.addEventListener('keydown', this.handleKeydown);
             this.shell.focus();
+        }
+
+        openForImage(targetImg) {
+            const { items, idx } = this.collectGroup(targetImg);
+            this.openItems(items, idx, targetImg);
         }
 
         close() {
@@ -928,6 +1255,7 @@
         constructor(documentRoot) {
             this.document = documentRoot;
             this.scrollLock = new PageScrollLock(documentRoot.body);
+            this.lightbox = new PhotoLightbox({ scrollLock: this.scrollLock });
             this.components = [
                 new HeaderController(documentRoot.querySelector('[data-header]')),
                 new NavigationController({
@@ -941,8 +1269,9 @@
                     solutions: SOLUTIONS
                 }),
                 new ContactFormController(documentRoot.querySelector('.contact-form')),
-                new PortfolioFilter(documentRoot.querySelector('[data-portfolio-filter-root]')),
-                new PhotoLightbox({ scrollLock: this.scrollLock })
+                new CardLinkController(documentRoot),
+                new PortfolioFilter(documentRoot.querySelector('[data-portfolio-filter-root]'), { lightbox: this.lightbox }),
+                this.lightbox
             ];
         }
 
